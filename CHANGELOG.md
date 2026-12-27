@@ -8,6 +8,8 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 - `createStage({ vignette, grain, dof })`: darker corners, film grain and depth of field, all off by default and left out of
   transparent video. The grain changes every frame but is the same for the same time, so renders repeat. `stage.setFocus(d)`
   lets a scene move the focus with the camera.
+- A `golden-hour` example: a sailing boat at sunset, with a sky and moving water drawn by shaders (no files to load), the sails
+  mirrored in the water, and the new vignette and grain.
 
 ### Fixed
 - `npx ... --init my-video --example app-promo` (or `podcast-clip`) brings the example's pictures and captions. They were missing from

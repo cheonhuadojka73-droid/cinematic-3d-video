@@ -210,7 +210,7 @@ test('references/formats.md and both guides name every built-in sound', async ()
 });
 
 // SKILL.md changes only together with eval numbers, so an example can be in the repository before it is listed there.
-const NOT_IN_SKILL_YET = ['app-promo', 'podcast-clip'];
+const NOT_IN_SKILL_YET = ['app-promo', 'podcast-clip', 'golden-hour'];
 
 test('the examples list in the self-test matches examples/, SKILL.md and both READMEs', () => {
   const dirs = fs.readdirSync(path.join(root, 'examples')).filter((d) => fs.existsSync(path.join(root, 'examples', d, 'index.html')));

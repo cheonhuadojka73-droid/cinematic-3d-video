@@ -156,6 +156,7 @@ node scripts/render.mjs examples/vertical-social/index.html --root . --size vert
 | [`vertical-social`](../examples/vertical-social) | A 1080x1920 product ad ending on a call-to-action card |
 | [`app-promo`](../examples/app-promo) | An app promo made from three screenshots, one sentence per screen |
 | [`podcast-clip`](../examples/podcast-clip) | A microphone, a wave that follows the voice (`--audio`) and captions from `captions.srt` |
+| [`golden-hour`](../examples/golden-hour) | A sailing boat at sunset: a sky and water drawn by shaders, with the vignette and grain of the film finish |
 | [`audio-reactive`](../examples/audio-reactive) | A stage that pulses with `--audio`, and still moves without it |
 
 To make one your own, start a new folder from it, with everything it needs inside:
