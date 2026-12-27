@@ -278,8 +278,8 @@ test('the examples are transparent with --alpha --query alpha (no fog or floor)'
   }
 });
 
-test('the app-promo and podcast-clip examples pass --qa in portrait and landscape', () => {
-  for (const n of ['app-promo', 'podcast-clip']) for (const [w, h] of [[180, 320], [320, 180]]) {
+test('the app-promo, podcast-clip and golden-hour examples pass --qa in portrait and landscape', () => {
+  for (const n of ['app-promo', 'podcast-clip', 'golden-hour']) for (const [w, h] of [[180, 320], [320, 180]]) {
     const out = ok([path.join(root, 'examples', n, 'index.html'), '--root', root, '--out', path.join(tmp, `qa-${n}-${w}x${h}.mp4`), '--qa-strict', '--workers', 'auto', '--width', String(w), '--height', String(h)]);
     assert.match(out, /^QA {2}no warnings/m, `${n} ${w}x${h}`);
   }

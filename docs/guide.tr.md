@@ -156,6 +156,7 @@ node scripts\render.mjs examples\vertical-social\index.html --root . --size vert
 | [`vertical-social`](../examples/vertical-social) | Harekete geçirici bir kartla biten 1080x1920 ürün reklamı |
 | [`app-promo`](../examples/app-promo) | Üç ekran görüntüsünden uygulama tanıtımı, her ekrana bir cümle |
 | [`podcast-clip`](../examples/podcast-clip) | Mikrofon, sesi izleyen dalga (`--audio`) ve `captions.srt` dosyasından altyazı |
+| [`golden-hour`](../examples/golden-hour) | Gün batımında yelkenli: shader ile çizilen gökyüzü ve deniz, film görünümünün vinyeti ve greniyle |
 | [`audio-reactive`](../examples/audio-reactive) | `--audio` ile verilen müziğe göre atan sahne; müziksiz de hareket eder |
 
 Bir örneği kendi videona çevirmek için ondan yeni bir klasör başlat; gereken her şey klasörün içinde gelir:

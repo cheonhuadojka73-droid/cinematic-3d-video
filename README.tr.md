@@ -77,6 +77,7 @@ Claude sahneyi yazar, birkaç kareye bakıp kontrol eder, videoyu render eder ve
   <tr>
     <td align="center"><a href="examples/app-promo"><img src="examples/app-promo/preview.webp" width="236" alt="Ekran görüntülerinden uygulama tanıtımı"></a><br><sub>Ekran görüntülerinden uygulama tanıtımı</sub></td>
     <td align="center"><a href="examples/podcast-clip"><img src="examples/podcast-clip/preview.webp" width="160" alt="Altyazılı podcast klibi"></a><br><sub>Altyazılı podcast klibi</sub></td>
+    <td align="center"><a href="examples/golden-hour"><img src="examples/golden-hour/preview.webp" width="284" alt="Gün batımında yelkenli"></a><br><sub>Denizde gün batımı</sub></td>
   </tr>
 </table>
 
