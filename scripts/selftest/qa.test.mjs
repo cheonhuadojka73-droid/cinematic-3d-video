@@ -26,6 +26,10 @@ test('--qa: the starter has no warnings as a video and as stills', () => {
   assert.match(s, /^QA {2}no warnings/m);
   assert.deepEqual(qaJson(d + '.qa.json').warnings, []);
   assert.ok(fs.existsSync(path.join(d, 'sheet.png')));
+  // Tall and square frames too; in the tall one --qa wants the title clear of the bottom 15% that social apps cover.
+  for (const [w, h] of [[180, 320], [240, 240]]) {
+    ok([path.join(starter, 'index.html'), '--out', path.join(tmp, `starter-qa-${w}x${h}.mp4`), '--qa-strict', '--width', String(w), '--height', String(h)]);
+  }
 });
 
 test('--qa warns about black, frozen, flickering and blown-out video, and --qa-strict exits 1', () => {

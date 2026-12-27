@@ -23,13 +23,16 @@ When the brief names its own colours or mood, those win; use the closest look on
 Replace these parts of the starter's `index.html`; everything else (timeline, camera path, particles code) stays:
 
 1. the `createStage({...})` call and the `scene.fog` line,
-2. the hero `material`, the floor `material` and the ring colours (`glow(hex, k)`),
-3. the key light and the two rim lights (colour, intensity),
+2. `heroMaterial`, the floor `material` and the colours of the two light tubes (`tubes`, `glow(hex, k)`; "none" means leave
+   the tubes out). The clapperboard shows `heroMaterial` only around its painted slate; your own hero takes it whole,
+3. the key light and the two rim lights (colour, intensity; left, then right, like the tubes; "none" means `rims = []`),
 4. the particle `color`, `opacity` and `blending`, or remove the particles,
 5. the `#title` CSS,
-6. the exposure in `update(t)`: `toneMappingExposure = EXPOSURE * (0.2 + 0.8 * seg(t, 0, 0.8, ease.outCubic))`.
+6. the exposure in `update(t)`: `toneMappingExposure = EXPOSURE * (0.2 + 0.8 * seg(t, 0, 0.8, ease.outCubic))`,
+7. with a `fov` under 40, the distance: multiply the z values of `camPath` by 1.15 for fov 35 and by 1.35 for fov 30.
 
-Bright looks use a shadow-only floor (`ShadowMaterial`) so the floor melts into the background with no horizon line:
+Bright looks use a shadow-only floor (`ShadowMaterial`) so the floor melts into the background with no horizon line. Leave
+out the starter's `mirror` group with it, and when there is no floor: the reflection would show through.
 
 ```js
 const floor = new THREE.Mesh(new THREE.CircleGeometry(40, 96), new THREE.ShadowMaterial({ color: 0x1b2a4a, opacity: 0.18 }));
@@ -40,10 +43,10 @@ Near-black blue base, cyan and magenta glow, strong bloom, fog. This is the star
 ```js
 createStage({ background: 0x04050a, envIntensity: 0.3, bloom: { strength: 0.6, radius: 0.4, threshold: 1.1 } });
 scene.fog = new THREE.FogExp2(0x04050a, 0.045);                                   // exposure 1.0, fov 40
-hero:  MeshPhysicalMaterial({ color: 0x8090d0, metalness: 1, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.3 })
+hero:  MeshPhysicalMaterial({ color: 0x23262f, metalness: 0.2, roughness: 0.4, clearcoat: 0.6, clearcoatRoughness: 0.3 })
 floor: MeshStandardMaterial({ color: 0x05060c, metalness: 0.5, roughness: 0.55 })
-rings: glow(0x2de2ff, 3), glow(0xff2d95, 7)                                       // pink needs more to look as bright
-key:   DirectionalLight(0xffffff, 1.6); rims: PointLight(0xff2d95, 60), PointLight(0x2de2ff, 60)
+tubes: glow(0x2de2ff, 2.4), glow(0xff2d95, 5)                                     // pink needs more to look as bright
+key:   DirectionalLight(0xffffff, 1.6); rims: PointLight(0x2de2ff, 40), PointLight(0xff2d95, 40)
 dust:  0xbfe9ff, opacity 0.8, AdditiveBlending
 ```
 ```css
@@ -59,7 +62,7 @@ createStage({ background: 0x0b0c0f, envIntensity: 0.8, bloom: { strength: 0.25, 
 scene.fog = new THREE.FogExp2(0x0b0c0f, 0.03);                                    // exposure 0.9, fov 30
 hero:  MeshPhysicalMaterial({ color: 0x15161a, metalness: 0, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.1 })
 floor: MeshStandardMaterial({ color: 0x0a0b0e, metalness: 0.8, roughness: 0.25 })
-rings: one thin line, glow(0xd8dde6, 1.6), or none
+tubes: glow(0xffe6c8, 1.6), glow(0xc8dcff, 1.6), or none
 key:   DirectionalLight(0xffffff, 2.2); rims: PointLight(0xffe6c8, 40), PointLight(0xc8dcff, 40)
 dust:  none
 ```
@@ -77,7 +80,7 @@ scene.fog = new THREE.FogExp2(0xeef0f3, 0.02);                                  
 scene.add(new THREE.HemisphereLight(0xffffff, 0xdfe3ea, 1.2));                    // soft fill instead of rim lights
 hero:  MeshStandardMaterial({ color: 0x3b6cff, metalness: 0, roughness: 0.45 })   // the brand colour
 floor: ShadowMaterial({ color: 0x1b2a4a, opacity: 0.18 })
-rings: plain colours, no glow: 0x3b6cff, 0xff8a3d
+tubes: plain colours, no glow: 0x3b6cff, 0xff8a3d
 key:   DirectionalLight(0xffffff, 1.4); rims: none
 dust:  0x8aa0c0, opacity 0.4, NormalBlending (additive dust disappears on a light background)
 ```
@@ -95,7 +98,7 @@ createStage({ background: 0x120c08, envIntensity: 0.35, bloom: { strength: 0.5, 
 scene.fog = new THREE.FogExp2(0x1a1009, 0.05);                                    // exposure 1.0, fov 35
 hero:  MeshPhysicalMaterial({ color: 0xd4a25a, metalness: 1, roughness: 0.3, clearcoat: 0.5 })
 floor: MeshStandardMaterial({ color: 0x140d08, metalness: 0.4, roughness: 0.45 })
-rings: glow(0xffb070, 3)
+tubes: glow(0x2fb6c4, 3), glow(0xffb070, 3)
 key:   DirectionalLight(0xffb070, 2.4) low and to the side, position (6, 2, 3)
 rims:  PointLight(0x2fb6c4, 40), PointLight(0xff7a3c, 30)
 dust:  0xffc890, opacity 0.7, AdditiveBlending
@@ -105,7 +108,7 @@ dust:  0xffc890, opacity 0.7, AdditiveBlending
          text-shadow: 0 0 2vh rgba(255,150,60,.45); }
 ```
 Camera: slow push-in with a low horizon, 10-15 s. Watch out: a gold hero blooms easily; keep the bloom threshold at
-1.0 or above so the glow stays on the rings and sparks.
+1.0 or above so the glow stays on the tubes and sparks.
 
 ## Deep space
 Blue-violet black with no floor, an iridescent hero, violet and blue glow, a dense star field.
@@ -113,7 +116,7 @@ Blue-violet black with no floor, an iridescent hero, violet and blue glow, a den
 createStage({ background: 0x03020a, envIntensity: 0.2, bloom: { strength: 1.0, radius: 0.8, threshold: 0.8 } });
 // no fog, no floor                                                               // exposure 1.0, fov 40
 hero:  MeshPhysicalMaterial({ color: 0xbfc8ff, metalness: 0.2, roughness: 0.1, clearcoat: 1, iridescence: 1 })
-rings: glow(0x8a5cff, 5), glow(0x3a7bff, 4)
+tubes: glow(0x8a5cff, 5), glow(0x3a7bff, 4)
 key:   DirectionalLight(0xffffff, 0.8); rims: PointLight(0x8a5cff, 80), PointLight(0x3a7bff, 80)
 dust:  2000 points, size 0.035, 0xc8d4ff, opacity 0.9, AdditiveBlending
 ```
@@ -132,7 +135,7 @@ createStage({ background: 0xff5a36, envIntensity: 0.6, bloom: null });
 scene.add(new THREE.HemisphereLight(0xffffff, 0xff8a6a, 0.8));
 hero:  MeshStandardMaterial({ color: 0xfff3e6, metalness: 0, roughness: 0.5 })
 floor: ShadowMaterial({ color: 0x7a1a05, opacity: 0.35 })
-rings: plain colours, no glow: 0x1d1dff, 0xffd23f
+tubes: plain colours, no glow: 0x1d1dff, 0xffd23f
 key:   DirectionalLight(0xffffff, 2.5); rims: none
 dust:  none
 ```

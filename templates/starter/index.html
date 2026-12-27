@@ -13,7 +13,8 @@
     font: 700 6.2vh/1 Inter, "Segoe UI", "Helvetica Neue", Arial, sans-serif; letter-spacing: .04em; text-transform: uppercase;
     text-shadow: 0 .3vh 1.6vh rgba(0, 0, 0, .7), 0 0 2.4vh rgba(80, 220, 255, .45);
   }
-  #title small { display: block; margin-top: 1.6vh; font-weight: 400; font-size: 2.2vh; letter-spacing: .28em; opacity: .75; }
+  @media (max-aspect-ratio: 1/1) { #title { bottom: 20vh; } } /* clear of the buttons that social apps draw over the bottom 15% */
+  #title small { display: block; margin-top: 1.6vh; font-weight: 400; font-size: 2.2vh; letter-spacing: .28em; opacity: .9; }
 </style>
 <!-- Three.js r170 is vendored in ./vendor/three, so no internet is needed. Addons that are not there:
      see vendor/three/README.md. -->
@@ -30,64 +31,134 @@
 <div id="title" style="opacity:0">YOUR TITLE<small>SUBTITLE GOES HERE</small></div>
 
 <script type="module">
-import { THREE, createStage, installTimeline, ease, seg, keys, rng, clamp01, audio } from './lib/stage.js';
+// A film set: the clapperboard claps, the light tubes come on and the camera pulls back to leave room for the title.
+import { THREE, createStage, installTimeline, fontsReady, ease, seg, keys, rng, clamp, clamp01, audio } from './lib/stage.js';
 
 const DURATION = 8; // seconds
+const CLAP = 1.5;   // when the sticks meet; the light tubes follow it
 
 const stage = createStage({ background: 0x04050a, envIntensity: 0.3, bloom: { strength: 0.6, radius: 0.4, threshold: 1.1 } });
 const { scene, camera } = stage;
 if (!stage.alpha) scene.fog = new THREE.FogExp2(0x04050a, 0.045);
 
-// ---- hero object: glossy metal torus knot -------------------------------------------------
-const hero = new THREE.Mesh(
-  new THREE.TorusKnotGeometry(1, 0.34, 320, 56, 2, 3),
-  new THREE.MeshPhysicalMaterial({ color: 0x8090d0, metalness: 1, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.3 })
-);
-hero.castShadow = true;
+// ---- hero object: a clapperboard, standing on the floor (y = 0) ----------------------------------
+// Replace it with your own subject: feet at y = 0, and move it (and its parts) in the `posed` loop of update().
+const hero = new THREE.Group();
+const heroMaterial = new THREE.MeshPhysicalMaterial({ color: 0x23262f, metalness: 0.2, roughness: 0.4, clearcoat: 0.6, clearcoatRoughness: 0.3 });
+const W = 2.6, H = 1.7, STICK = 0.3;
+const box = (w, h, d, material, parent, x, y, z = 0) => {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+  m.position.set(x, y, z);
+  m.castShadow = m.receiveShadow = true;
+  parent.add(m);
+  return m;
+};
+// A picture drawn on a canvas, as a material (no file to load)
+const painted = (w, h, draw) => {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const map = new THREE.CanvasTexture(c);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 8;
+  return new THREE.MeshStandardMaterial({ map, roughness: 0.55 });
+};
+await fontsReady(); // before drawing text on a canvas
+const slate = painted(2048, 1339, (g, w, h) => {
+  g.fillStyle = '#14161c'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = g.fillStyle = '#e9ecf2'; g.lineWidth = 8;
+  g.strokeRect(50, 50, w - 100, h - 100);
+  const cell = (label, value, x, y, size) => {
+    g.font = '400 58px Inter'; g.fillText(label, x, y + 85);
+    g.font = `700 ${size}px Inter`; g.fillText(value, x, y + 110 + size * 0.85);
+  };
+  const third = (w - 100) / 3;
+  ['SCENE', 'TAKE', 'ROLL'].forEach((label, i) => cell(label, ['1', '1', 'A1'][i], 100 + i * third, 50, 330));
+  cell('DIRECTOR', 'YOU', 100, 560, 170);
+  cell('CAMERA', 'THREE.JS', 100, 920, 170);
+  g.beginPath();
+  for (const y of [560, 920]) { g.moveTo(50, y); g.lineTo(w - 50, y); }
+  for (const i of [1, 2]) { g.moveTo(50 + i * third, 50); g.lineTo(50 + i * third, 560); }
+  g.stroke();
+});
+const stripes = (lean) => painted(1024, 118, (g, w, h) => {
+  g.fillStyle = '#e9ecf2'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#14161c';
+  for (let x = -h; x < w + h; x += 204) {
+    g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 102, 0); g.lineTo(x + 102 + lean * h, h); g.lineTo(x + lean * h, h); g.fill();
+  }
+});
+const front = (w, h, material, parent, x, y, z) => {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), material);
+  m.position.set(x, y, z);
+  m.receiveShadow = true;
+  parent.add(m);
+};
+box(W, H, 0.12, heroMaterial, hero, 0, H / 2);
+front(W - 0.08, H - 0.08, slate, hero, 0, H / 2, 0.062);
+box(W, STICK, 0.16, heroMaterial, hero, 0, H + STICK / 2);
+front(W, STICK, stripes(1), hero, 0, H + STICK / 2, 0.082);
+const stick = new THREE.Group(); // the upper stick turns around its left end
+stick.name = 'stick';
+stick.position.set(-W / 2, H + STICK, 0);
+box(W, STICK, 0.16, heroMaterial, stick, W / 2, STICK / 2);
+front(W, STICK, stripes(-1), stick, W / 2, STICK / 2, 0.082);
+hero.add(stick);
 scene.add(hero);
 
-// ---- glowing rings: HDR colours (> 1) so the bloom pass picks them up ----------------------
+// ---- light tubes behind it: HDR colours (> 1) so the bloom pass picks them up ------------------------------
+// Not much thinner than this: a bright line under a pixel or two wide shimmers when the camera moves.
 const glow = (hex, k) => new THREE.Color(hex).multiplyScalar(k);
-const rings = [0, 1, 2].map((i) => {
-  const m = new THREE.Mesh(
-    new THREE.TorusGeometry(2.1 + i * 0.55, 0.012, 16, 256),
-    new THREE.MeshBasicMaterial({ color: i % 2 ? glow(0xff2d95, 7) : glow(0x2de2ff, 3) }) // pink is ~2.5x darker, so it gets more
-  );
-  m.rotation.x = Math.PI / 2;
+const tubes = [[-2.9, -1.7, 0x2de2ff, 2.4], [2.7, -1.7, 0xff2d95, 5]].map(([x, z, hex, k]) => { // pink is darker, so it gets more
+  const on = glow(hex, k);
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 3.6, 24), new THREE.MeshBasicMaterial({ color: on }));
+  m.position.set(x, 1.8, z);
   scene.add(m);
-  return m;
+  return { mesh: m, on };
 });
 
-// ---- reflective floor ------------------------------------------------------------------------
+// ---- glossy floor: the reflection is a mirrored copy under a floor you can see through a little ----------------
+// Leave out the mirror (posed stays [hero]) with a matte or shadow-only floor, no floor, or a glass or rigged hero;
+// for glass make the floor opaque too (transparent: false), or it is missing from what the glass shows behind it.
+const posed = [hero]; // everything update() moves like the hero
 if (!stage.alpha) {
+  const mirror = new THREE.Group();
+  mirror.scale.y = -1;
+  const reflection = hero.clone();
+  reflection.traverse((o) => { o.castShadow = o.receiveShadow = false; });
+  mirror.add(reflection, ...tubes.map(({ mesh }) => mesh.clone())); // clones share their materials, so they light up too
+  scene.add(mirror);
+  posed.push(reflection);
   const floor = new THREE.Mesh(
     new THREE.CircleGeometry(40, 96),
-    new THREE.MeshStandardMaterial({ color: 0x05060c, metalness: 0.5, roughness: 0.55 })
+    new THREE.MeshStandardMaterial({ color: 0x05060c, metalness: 0.5, roughness: 0.55, transparent: true, opacity: 0.8 })
   );
   floor.rotation.x = -Math.PI / 2;
-  floor.position.y = -2.1;
   floor.receiveShadow = true;
   scene.add(floor);
 }
 
-// ---- lights: key (shadow) + two coloured rim lights ----------------------------------------
+// ---- lights: key (shadow) + two coloured rim lights at the tubes -------------------------------------------
 const key = new THREE.DirectionalLight(0xffffff, 1.6);
-key.position.set(4, 7, 5);
+key.position.set(3, 6, 6);
 key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048);
-Object.assign(key.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 0.5, far: 25 });
+Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 0.5, far: 25 });
 key.shadow.bias = -0.0004;
 scene.add(key);
-const rimA = new THREE.PointLight(0xff2d95, 60, 0, 2);
-const rimB = new THREE.PointLight(0x2de2ff, 60, 0, 2);
-scene.add(rimA, rimB);
+const rimA = new THREE.PointLight(0x2de2ff, 40, 0, 2);
+const rimB = new THREE.PointLight(0xff2d95, 40, 0, 2);
+rimA.position.set(-2.9, 1.8, -1.7);
+rimB.position.set(2.7, 1.8, -1.7);
+const rims = [rimA, rimB].map((light) => ({ light, on: light.intensity }));
+rims.forEach(({ light }) => scene.add(light));
 
-// ---- particles: seeded, so every run is identical -------------------------------------------
+// ---- particles: dust in the light, seeded, so every run is identical ---------------------------------------
 const rand = rng(7);
-const N = 900, pos = new Float32Array(N * 3);
+const N = 500, pos = new Float32Array(N * 3);
 for (let i = 0; i < N; i++) {
-  const r = 3 + rand() * 9, a = rand() * Math.PI * 2, y = (rand() - 0.35) * 8;
-  pos.set([Math.cos(a) * r, y, Math.sin(a) * r], i * 3);
+  const r = 2.4 + rand() * 7, a = rand() * Math.PI * 2;
+  pos.set([Math.cos(a) * r, rand() * 5, Math.sin(a) * r], i * 3);
 }
 const dustGeo = new THREE.BufferGeometry();
 dustGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -98,41 +169,43 @@ const g = dot.getContext('2d'), grad = g.createRadialGradient(32, 32, 0, 32, 32,
 grad.addColorStop(0, 'rgba(255,255,255,1)'); grad.addColorStop(0.35, 'rgba(255,255,255,.45)'); grad.addColorStop(1, 'rgba(255,255,255,0)');
 g.fillStyle = grad; g.fillRect(0, 0, 64, 64);
 const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
-  size: 0.06, map: new THREE.CanvasTexture(dot), color: 0xbfe9ff, transparent: true, opacity: 0.8,
+  size: 0.035, map: new THREE.CanvasTexture(dot), color: 0xbfe9ff, transparent: true, opacity: 0.8,
   depthWrite: false, blending: THREE.AdditiveBlending,
 }));
 scene.add(dust);
 
 // ---- camera path (seconds -> [x, y, z]) -----------------------------------------------------
-// The camera stays outside the outer ring (radius ~3.2); in the second half the look target drifts left,
-// which moves the hero to the right of frame and leaves the lower left free for the title.
-const camPath = [[0, [0.0, 1.0, 11]], [3, [5.2, 1.8, 6.8]], [6, [1.4, 1.0, 6.4]], [DURATION, [-2.6, 1.4, 6.6]]];
-const lookPath = [[0, [0, 0.2, 0]], [3.5, [0, 0.1, 0]], [DURATION, [-1.3, 0.2, 0]]];
+// Close on the sticks for the clap, then back. In the second half the look target drifts left, which moves the
+// hero to the right of frame and leaves the lower left free for the title.
+const camPath = [[0, [-1.6, 1.9, 4.6]], [CLAP + 0.3, [-0.8, 1.9, 4.9]], [4.8, [2.2, 1.5, 7.2]], [DURATION, [1.1, 1.3, 7.6]]];
+const lookPath = [[0, [0, 1.9, 0]], [CLAP + 0.3, [0, 1.75, 0]], [4.8, [-1.3, 1.35, 0]], [DURATION, [-1.5, 1.35, 0]]];
 const titleEl = document.getElementById('title');
 
 // ---- everything animated is a pure function of t ---------------------------------------------
 function update(t) {
-  const reveal = seg(t, 0.2, 1.6, ease.outBack);
-  hero.scale.setScalar(Math.max(0.0001, reveal));
-  hero.rotation.set(t * 0.35, t * 0.6, 0);
+  // The stick opens a little further, then falls shut; the board shivers for a moment after the hit.
+  const open = 0.42 + 0.1 * seg(t, 0.4, 0.8, ease.inOutSine);
+  const angle = open * (1 - seg(t, CLAP - 0.22, 0.22, (x) => x * x * x));
+  const after = Math.max(0, t - CLAP);
+  for (const o of posed) {
+    o.rotation.set(0, -0.12 + t * 0.03, -0.012 * Math.sin(after * 40) * Math.exp(-after * 9));
+    o.getObjectByName('stick').rotation.z = angle;
+  }
 
-  // Rendered with `--audio track.mp3`, the rings pulse on the bass; without audio low is 0 and nothing changes.
+  // Rendered with `--audio track.mp3`, the tubes pulse on the bass; without audio low is 0 and nothing changes.
   const { low } = audio(t);
-  rings.forEach((r, i) => {
-    r.rotation.z = t * (0.25 + i * 0.12) * (i % 2 ? -1 : 1);
-    r.scale.setScalar(seg(t, 0.8 + i * 0.25, 1.4, ease.outExpo) * (1 + low * 0.08));
-  });
+  const power = (i) => (0.04 + 0.96 * seg(t, CLAP + i * 0.25, 0.7, ease.outCubic)) * (1 + low * 0.6);
+  tubes.forEach(({ mesh, on }, i) => mesh.material.color.copy(on).multiplyScalar(power(i)));
+  rims.forEach(({ light, on }, i) => { light.intensity = on * power(i); });
 
-  rimA.position.set(Math.cos(t * 0.8) * 5, 2.5, Math.sin(t * 0.8) * 5);
-  rimB.position.set(Math.cos(t * 0.8 + Math.PI) * 5, 1.8, Math.sin(t * 0.8 + Math.PI) * 5);
+  dust.rotation.y = t * 0.03;
 
-  dust.rotation.y = t * 0.05;
+  const [cx, cy, cz] = keys(camPath, t, ease.inOutSine), [lx, ly, lz] = keys(lookPath, t, ease.inOutSine); // same easing, so the aim does not lag or lead
+  const tall = camera.aspect < 1; // in a tall frame the hero stays centred above the title
+  camera.position.set(cx * (tall ? 0.6 : 1), cy, cz * clamp(1.5 / camera.aspect, 1, 1.9)); // further back in square and tall frames
+  camera.lookAt(tall ? 0 : lx, tall ? 1 : ly, lz);
 
-  const [cx, cy, cz] = keys(camPath, t, ease.inOutSine);
-  camera.position.set(cx, cy, cz);
-  camera.lookAt(...keys(lookPath, t, ease.inOutSine)); // same easing as the position, so the aim does not lag or lead
-
-  const a = seg(t, 4.6, 1.0, ease.outCubic), b = 1 - seg(t, 7.2, 0.7, ease.inOutSine);
+  const a = seg(t, 4.2, 1.0, ease.outCubic), b = 1 - seg(t, 7.2, 0.7, ease.inOutSine);
   titleEl.style.opacity = String(clamp01(a * b));
   titleEl.style.transform = `translateY(${(1 - a) * 2.5}vh)`;
 
