@@ -15,6 +15,9 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 - The `npx` commands in the READMEs and guides work with npm 12, which refuses packages from GitHub unless `--allow-git=root` is given.
 
 ### Changed
+- The starter scene is a film set instead of a torus knot with rings: a clapperboard claps, two light tubes come on and the
+  camera pulls back for the title. It also fits square and tall frames, with the title clear of the bottom 15%.
+  `references/looks.md` gives its values for the new scene. Folders made earlier with `--init` do not change.
 - The READMEs start with the tools, now also for Linux and with git, which both `npx` and the plugin need; the Install section
   points there. CONTRIBUTING lists git too.
 - The guides show how to start a scene from a ready-made look with `npx ... --init my-video --look dark-studio`, and how to
