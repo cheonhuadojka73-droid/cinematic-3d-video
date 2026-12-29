@@ -137,6 +137,8 @@ Ses, saydamlık ve diğer biçimler için: [`references/formats.md`](../referenc
 
 ## Örnekleri render etme
 
+[Galeri](gallery.tr.md) onları birer istekle birlikte gösterir.
+
 Örnekler başlangıç sahnesinin `lib/` klasörünü kullanır; bu yüzden repo kökünden `--root .` ile render edilir:
 
 ```powershell

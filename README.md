@@ -12,13 +12,35 @@
 </p>
 
 <p align="center">
-  <a href="README.tr.md">Türkçe</a> · <a href="#examples">Examples</a> · <a href="#install">Install</a> · <a href="#what-to-ask">What to ask</a> · <a href="docs/guide.md">Guide</a>
+  <a href="README.tr.md">Türkçe</a> · <a href="docs/gallery.md">Gallery</a> · <a href="#install">Install</a> · <a href="#what-to-ask">What to ask</a> · <a href="docs/guide.md">Guide</a>
 </p>
 
 <p align="center">
   <img src="docs/pulse-en.webp" width="100%" alt="PULSE: a 12-second launch film for a made-up API monitoring tool"><br>
   <sub>PULSE, a launch film for a made-up API monitoring tool: 12 seconds, three shots, all code. By <a href="https://github.com/250541024">@250541024</a>.</sub>
 </p>
+
+**You write:**
+
+> Make a 10-second cinematic 3D intro for "AURORA" with glowing rings and a slow camera orbit.
+
+**You get** an MP4. Claude writes the scene, checks a few still frames, renders the video on your computer and hands it to you with
+the scene, so you can ask for changes ("warmer light", "slower camera").
+
+## Examples
+
+<table>
+  <tr>
+    <td align="center"><a href="examples/golden-hour"><img src="examples/golden-hour/preview.webp" width="440" alt="A sailing boat at sunset"></a><br><sub>Golden hour at sea</sub></td>
+    <td align="center" rowspan="2"><a href="examples/vertical-social"><img src="examples/vertical-social/preview.webp" width="296" alt="Vertical social ad"></a><br><sub>Vertical ad for Reels and Shorts</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="examples/product-turntable"><img src="examples/product-turntable/preview.webp" width="440" alt="A perfume bottle turning in studio light"></a><br><sub>Product turntable</sub></td>
+  </tr>
+</table>
+
+**[See all of them in the gallery](docs/gallery.md)**, each with a prompt to try and a command to start from it: `title-reveal`, `fly-through`,
+`3d-title`, `kinetic-type`, `data-bars`, `app-promo`, `podcast-clip`, `audio-reactive` and `pulse`.
 
 ## Quick start
 
@@ -39,10 +61,15 @@ A graphics card is not required, but it makes rendering much faster.
 npx --allow-git=root github:cumalibilgic/cinematic-3d-video --hello "Ada"
 ```
 
+<details>
+<summary><b>Something went wrong?</b></summary>
+
 - `EALLOWGIT`? The `--allow-git=root` part is missing: npm 12 downloads from GitHub only with it.
 - PowerShell says that running scripts is disabled? Type `npx.cmd` instead of `npx`.
 - `npx` is not found, or the error names `git`? Then Node.js or git from step 1 is missing, or the terminal is still the old one.
-- For anything else, run the command with `--doctor` instead of `--hello "Ada"`: it checks ffmpeg and the browser and says how to install what is missing.
+- For anything else, run the command with `--doctor --deep` instead of `--hello "Ada"`: it starts ffmpeg and the browser and says how to fix what does not work.
+
+</details>
 
 **3. Install the skill.** Install [Claude Code](https://code.claude.com/docs) if you do not have it (it needs a paid Claude plan or an API account).
 Start it, or restart it if it was open, and type:
@@ -51,37 +78,7 @@ Start it, or restart it if it was open, and type:
 /plugin install cinematic-3d-video --marketplace cumalibilgic/cinematic-3d-video
 ```
 
-**4. Ask for a video:**
-
-> Make a 10-second cinematic 3D intro for "AURORA" with glowing rings and a slow camera orbit.
-
-Claude writes the scene, checks a few still frames, renders the video and gives you the MP4.
-
-## Examples
-
-<table>
-  <tr>
-    <td align="center"><a href="examples/title-reveal"><img src="examples/title-reveal/preview.webp" width="236" alt="Logo and title reveal"></a><br><sub>Title reveal</sub></td>
-    <td align="center"><a href="examples/product-turntable"><img src="examples/product-turntable/preview.webp" width="236" alt="Product turntable"></a><br><sub>Product turntable</sub></td>
-    <td align="center" rowspan="3"><a href="examples/vertical-social"><img src="examples/vertical-social/preview.webp" width="284" alt="Vertical social ad"></a><br><sub>Vertical ad for Reels and Shorts</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="examples/fly-through"><img src="examples/fly-through/preview.webp" width="236" alt="Camera fly-through"></a><br><sub>Camera fly-through</sub></td>
-    <td align="center"><a href="examples/3d-title"><img src="examples/3d-title/preview.webp" width="236" alt="3D title built from cubes"></a><br><sub>3D title</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="examples/kinetic-type"><img src="examples/kinetic-type/preview.webp" width="236" alt="Kinetic typography"></a><br><sub>Kinetic typography</sub></td>
-    <td align="center"><a href="examples/data-bars"><img src="examples/data-bars/preview.webp" width="236" alt="Animated data"></a><br><sub>Animated data</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="examples/app-promo"><img src="examples/app-promo/preview.webp" width="236" alt="App promo from screenshots"></a><br><sub>App promo from your screenshots</sub></td>
-    <td align="center"><a href="examples/podcast-clip"><img src="examples/podcast-clip/preview.webp" width="160" alt="Podcast clip with captions"></a><br><sub>Podcast clip with captions</sub></td>
-    <td align="center"><a href="examples/golden-hour"><img src="examples/golden-hour/preview.webp" width="284" alt="A sailing boat at sunset"></a><br><sub>Golden hour at sea</sub></td>
-  </tr>
-</table>
-
-There is also [`audio-reactive`](examples/audio-reactive), a scene that pulses with your music, and
-[`pulse`](examples/pulse), another launch film for PULSE, with five shots.
+**4. Ask for a video,** in your own words. [What to ask](#what-to-ask) has a few prompts to start from.
 
 ## Install
 
@@ -166,8 +163,7 @@ Describe the video; Claude runs the commands. Some prompts to start from:
 - *"A transparent logo sting for 'NOVA' I can drop over my YouTube videos."*
 - *"An abstract loop that pulses with `track.mp3`, square format for Instagram."*
 
-Claude looks at a sheet of still frames before the full render, so you can steer the look early ("warmer light",
-"slower camera").
+The [gallery](docs/gallery.md) has one for every example.
 
 ## How it works
 
@@ -192,6 +188,7 @@ be added here.
 
 ## More
 
+- [Gallery](docs/gallery.md): every example, with a prompt and a command
 - [Guide](docs/guide.md): render by hand, every common option, the examples, what is in the repository, known limits
 - [Page contract](references/contract.md): render your own web page, with or without Three.js
 - [Troubleshooting](references/troubleshooting.md): black frames, slow renders, QA warnings
