@@ -248,13 +248,13 @@ test('both galleries show every example, with its preview and the command that s
 });
 
 test('links between the READMEs, the docs and the references lead somewhere', () => {
-  const read = (f) => fs.readFileSync(f, 'utf8').replace(/^```[\s\S]*?^```/gm, '');
+  const read = (f) => fs.readFileSync(f, 'utf8').replace(/^ *```[\s\S]*?^ *```/gm, '');
   // As GitHub makes them: lower case, letters of any language, digits, - and _ stay, a space becomes -.
   const anchors = (f) => [...read(f).matchAll(/^#+ (.+?)\r?$/gm)].map((m) => m[1].toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s_-]/gu, '').replace(/ /g, '-'));
   const docs = ['README.md', 'README.tr.md', 'CONTRIBUTING.md', 'SECURITY.md', ...['docs', 'references'].flatMap((d) => fs.readdirSync(path.join(root, d)).filter((f) => f.endsWith('.md')).map((f) => `${d}/${f}`))];
   for (const doc of docs) {
     const from = path.join(root, doc);
-    for (const [, a, b] of read(from).matchAll(/\]\(([^)\s]+)\)|(?:href|src)="([^"]+)"/g)) {
+    for (const [, a, b] of read(from).replace(/`[^`\n]*`/g, '').matchAll(/\]\(([^)\s]+)\)|(?:href|src)="([^"]+)"/g)) {
       const link = a ?? b;
       if (/^[a-z]+:/i.test(link)) continue;
       const [file, anchor] = link.split('#'), to = file ? path.resolve(path.dirname(from), decodeURIComponent(file)) : from;
