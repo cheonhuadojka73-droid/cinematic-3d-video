@@ -44,14 +44,27 @@ the scene, so you can ask for changes ("warmer light", "slower camera").
 
 ## Quick start
 
-**1. Get the tools.** Skip the ones you have, then open a new terminal.
+**1. Get the tools:** Node.js 22+, git, ffmpeg, and Chrome or Edge. Then open a new terminal.
 
-| Tool | Windows | macOS ([Homebrew](https://brew.sh)) | Linux (Debian, Ubuntu) |
-|---|---|---|---|
-| Node.js 22+ | `winget install OpenJS.NodeJS.LTS` | `brew install node` | [nodejs.org](https://nodejs.org/en/download) (the `nodejs` from apt is too old) |
-| git | `winget install Git.Git` | `brew install git` | `sudo apt update && sudo apt install git` |
-| ffmpeg | `winget install Gyan.FFmpeg` | `brew install ffmpeg` | `sudo apt install ffmpeg` |
-| Chrome or Edge | Edge is already there | `brew install --cask google-chrome` | [google.com/chrome](https://www.google.com/chrome/) |
+**Windows** (Edge, which is already there, is enough as the browser):
+
+```powershell
+winget install OpenJS.NodeJS.LTS Git.Git Gyan.FFmpeg
+```
+
+**macOS**, with [Homebrew](https://brew.sh) (leave out the last line if you have Chrome or Edge):
+
+```bash
+brew install node git ffmpeg
+brew install --cask google-chrome
+```
+
+**Linux** (Debian, Ubuntu). Get Node.js 22 or newer from [nodejs.org](https://nodejs.org/en/download), because the one from apt is too old, and
+[Chrome](https://www.google.com/chrome/), then:
+
+```bash
+sudo apt update && sudo apt install git ffmpeg
+```
 
 A graphics card is not required, but it makes rendering much faster.
 
