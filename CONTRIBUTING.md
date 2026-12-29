@@ -75,7 +75,7 @@ the top of `render.mjs`.
   The zip leaves out the evals and the preview images, which the skill does not need. By hand it is:
 
   ```bash
-  git archive --format=zip --prefix=cinematic-3d-video/ -o cinematic-3d-video.zip vX.Y.Z -- . ':(exclude)evals' ':(exclude,glob)examples/*/preview.webp' ':(exclude,glob)docs/*.webp' ':(exclude)templates/blender/preview.gif'
+  git archive --format=zip --prefix=cinematic-3d-video/ -o cinematic-3d-video.zip vX.Y.Z -- . ':(exclude)evals' ':(exclude,glob)examples/*/preview.*' ':(exclude,glob)docs/*.webp' ':(exclude)templates/blender/preview.gif'
   ```
 
 - Do not add `export-ignore` (or other attributes that change files) to a `.gitattributes`: the Claude plugin directory

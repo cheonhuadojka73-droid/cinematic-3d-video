@@ -21,7 +21,6 @@ jobs:
         run: |
           set -euo pipefail
           test "$(node scripts/render.mjs --version)" = "${TAG#v}" || { echo "the tag $TAG and VERSION in scripts/render.mjs differ"; exit 1; }
-          awk -v v="${TAG#v}" 'index($0, "## [") == 1 { on = index($0, "## [" v "]") == 1; next } on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
-          grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md" || { echo "CHANGELOG.md has no notes for $TAG"; exit 1; }
-          git archive --format=zip --prefix=cinematic-3d-video/ -o cinematic-3d-video.zip HEAD -- . ':(exclude)evals' ':(exclude,glob)examples/*/preview.webp' ':(exclude,glob)docs/*.webp' ':(exclude)templates/blender/preview.gif'
+          node .github/release-notes.mjs "${TAG#v}" > "$RUNNER_TEMP/notes.md"
+          git archive --format=zip --prefix=cinematic-3d-video/ -o cinematic-3d-video.zip HEAD -- . ':(exclude)evals' ':(exclude,glob)examples/*/preview.*' ':(exclude,glob)docs/*.webp' ':(exclude)templates/blender/preview.gif'
           gh release create "$TAG" cinematic-3d-video.zip --draft --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"

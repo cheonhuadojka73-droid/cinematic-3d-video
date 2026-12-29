@@ -261,6 +261,17 @@ test('links between the READMEs, the docs and the references lead somewhere', ()
   }
 });
 
+test('release notes: one version from the CHANGELOG, each paragraph and list item on one line', async () => {
+  const { notesOf } = await import('../../.github/release-notes.mjs');
+  const log = ['# Changelog', '', '## [Unreleased]', '', '## [2.0.0] - 2026-01-02', '', 'A summary that', 'goes on.', '', '### Added', '- One thing', '  over two lines.', '- Another.', '  ```bash',
+    '  a \\', '    b', '  ```', '', '| a | b |', '|---|---|', '', '## [1.0.0] - 2026-01-01', '- Old.', '', '[2.0.0]: https://example.com'].join('\r\n');
+  assert.equal(notesOf(log, '2.0.0'), ['A summary that goes on.', '', '### Added', '- One thing over two lines.', '- Another.', '  ```bash', '  a \\', '    b', '  ```', '', '| a | b |', '|---|---|'].join('\n'));
+  assert.equal(notesOf(log, '1.0.0'), '- Old.');
+  assert.equal(notesOf(log, '3.0.0'), '');
+  const real = notesOf(fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8'), '0.16.0');
+  assert.match(real, /^Finding the right movement[^\n]+a wider `--root`\.\n\n### Added\n- /);
+});
+
 test('evals: options, prompts and the --dry-run plan', async () => {
   const ev = await evals();
   const o = ev.parseArgs(['--ref', 'v0.4.0', '--ref=main', '--model', 'claude-opus-5-5', '--prompts', 'title-reveal, fly-through']);
