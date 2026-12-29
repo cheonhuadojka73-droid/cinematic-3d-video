@@ -12,6 +12,8 @@ All notable changes to this project are listed here. Versions follow [Semantic V
   mirrored in the water, and the new vignette and grain.
 - `--draft`: a quick, rough video to judge movement and timing, at half the resolution and at most 15 fps, without motion blur. Add it to
   the final command: the draft gets its own name (`video.draft.mp4`), so it never replaces a finished video.
+- A render says how long it will take before it starts (`Estimate: about 35 s for the frames`), from a few trial frames across the video.
+  Renders of fewer than 60 frames skip it.
 - `--doctor --deep` also starts what `--doctor` only finds: Chrome answers and takes a screenshot, WebGL works, and ffmpeg writes a
   small video. `--doctor` alone stays quick, and now says that it did not start them.
 

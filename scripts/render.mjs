@@ -106,6 +106,7 @@ import { which, findChrome, installHint, runDoctor, sheetFont } from './lib/tool
 import { capture, openSession, evaluate, SLOW_CAPTURE, captureSpeed, warmUp, autoWorkers } from './lib/chrome.mjs';
 import { analyseAudio, mixCues, muxSound, readSoundCues } from './lib/audio.mjs';
 import { SOUND_LIST } from './lib/sounds.mjs';
+import { estimateLine, estimateSeconds } from './lib/estimate.mjs';
 import { encoderArgs, faststartArgs, sharePlan, writeGif, writeShare } from './lib/encode.mjs';
 import { draftOptions } from './lib/draft.mjs';
 import { checkFrameOptions, findFrames, renderFrames } from './lib/frames.mjs';
@@ -574,6 +575,7 @@ async function main() {
 
     let done = 0;
     const started = Date.now();
+    let firstFrame = started; // moved past the trial frames below, so they do not count in the fps
     // A terminal gets one line rewritten in place; a log file or CI gets a new line about every 10% instead of
     // thousands of carriage returns.
     const tty = Boolean(process.stderr.isTTY);
@@ -582,7 +584,7 @@ async function main() {
     const progress = () => {
       if (done !== total && (tty ? done % 10 !== 0 : done - lastLogged < step)) return;
       lastLogged = done;
-      const rate = done / Math.max(0.001, (Date.now() - started) / 1000);
+      const rate = done / Math.max(0.001, (Date.now() - firstFrame) / 1000);
       const line = `  frame ${done}/${total}  ${rate.toFixed(1)} fps  eta ${Math.max(0, Math.round((total - done) / rate))}s`;
       process.stderr.write(tty ? `\r${line}   ` : `${line}\n`);
     };
@@ -634,6 +636,10 @@ async function main() {
     const pool = [probe, ...launches.map((r) => r.value)];
     console.error(`Rendering ${total} frames (${t0}s to ${(t0 + total / fps).toFixed(2)}s) at ${width}x${height}${scale !== 1 ? ` (captured at ${scale}x)` : ''}, ${fps} fps`
       + `${blur > 1 ? `, motion blur x${blur}` : ''}${nWorkers > 1 ? `, ${nWorkers} workers` : ''}${alpha ? ', alpha' : ''}`);
+
+    const seconds = await estimateSeconds(pool.map((s, k) => ({ grab: (t) => grab(s.S, t), from: t0 + (k * per) / fps, to: t0 + Math.min(total, (k + 1) * per) / fps })), per * blur, 1 / (fps * blur));
+    if (seconds !== null) console.error(estimateLine(seconds, { draft: !!o.draft }));
+    firstFrame = Date.now();
 
     // A sequence is written straight to its files, each worker numbering from its first frame.
     const parts = pool.map((_, k) => (sequence ? out : path.join(workDir, `part${k}${ext}`)));

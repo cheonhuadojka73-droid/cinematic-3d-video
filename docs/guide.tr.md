@@ -56,7 +56,8 @@ node scripts\render.mjs my-video\index.html --stills 0,3,5.6,7.5 --out my-video\
 node scripts\render.mjs my-video\index.html --out my-video\video.mp4 --scale 2
 ```
 
-Log, hangi WebGL renderer'ın kullanıldığını yazar; işi ekran kartının yapıp yapmadığını oradan görürsün.
+Log, hangi WebGL renderer'ın kullanıldığını yazar; işi ekran kartının yapıp yapmadığını oradan görürsün. Uzunca bir render'dan
+önce karelerin yaklaşık ne kadar süreceğini de yazar.
 
 ## Seçenekler
 

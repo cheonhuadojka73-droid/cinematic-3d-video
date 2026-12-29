@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { sharePlan, writeShare } from '../lib/encode.mjs';
 import { capture } from '../lib/chrome.mjs';
 import { draftOptions } from '../lib/draft.mjs';
+import { estimateLine, estimateSeconds, roughTime, trialCount } from '../lib/estimate.mjs';
 import { makeWorkDir, placeVideo } from '../lib/util.mjs';
 import { probe, qaJson, run, SIZE, smoke, tmp, workFolders, writeScene } from './helpers.mjs';
 
@@ -50,6 +51,34 @@ test('--draft renders at the full size with fewer frames, and leaves the finishe
   assert.deepEqual([video.width, video.height, video.r_frame_rate, Number(video.nb_read_frames)], [640, 360, '15/1', 15]);
   assert.equal(fs.readFileSync(out, 'utf8'), 'finished');
   assert.deepEqual(fs.readdirSync(tmp).filter((f) => f.startsWith('film.')).sort(), ['film.draft.mp4', 'film.mp4']);
+});
+
+test('the time estimate takes a few trial frames across the video, and none for a short render', async () => {
+  assert.deepEqual([30, 59, 60, 119, 120, 9000].map(trialCount), [0, 0, 2, 3, 4, 4]);
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const seen = [];
+  // One frame of each moment is slow, the first or the second, and must not count.
+  const grab = async (t) => { seen.push(+t.toFixed(2)); await wait([1, 4, 5, 8].includes(seen.length) ? 200 : 20); };
+  const s = await estimateSeconds([{ grab, from: 0, to: 4 }], 120, 0.1);
+  assert.deepEqual(seen, [0.5, 0.6, 3.5, 3.6, 1.5, 1.6, 2.5, 2.6]);
+  assert.ok(s >= 120 * 0.015 && s < 120 * 0.12, `${s} s`);
+  assert.equal(await estimateSeconds([{ grab: assert.fail, from: 0, to: 1 }], 30, 0.1), null);
+  // The video is ready when the slowest worker is.
+  const slow = await estimateSeconds([{ grab: () => wait(5), from: 0, to: 2 }, { grab: () => wait(60), from: 2, to: 4 }], 60, 0.1);
+  assert.ok(slow >= 60 * 0.055, `${slow} s`);
+  assert.deepEqual([0.2, 7.6, 12, 34, 57, 58, 150, 830, 3580, 5400].map(roughTime), ['1 s', '8 s', '10 s', '35 s', '55 s', '1 min', '2.5 min', '14 min', '1 h', '1.5 h']);
+  assert.equal(estimateLine(34), 'Estimate: about 35 s for the frames');
+  assert.match(estimateLine(300), /about 5 min for the frames \(--draft/);
+  assert.doesNotMatch(estimateLine(300, { draft: true }), /--draft/);
+});
+
+test('a render says how long it will take before it starts, and the trial frames are not in the video', () => {
+  const out = path.join(tmp, 'estimate.mp4');
+  const r = run([smoke, '--out', out, ...SIZE, '--duration', '2']);
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /Rendering 60 frames[^\n]*\n(?:[^\n]*\n)?Estimate: about [\d.]+ (?:s|min) for the frames\r?\n/);
+  assert.equal(Number(probe(out).video.nb_read_frames), 60);
+  assert.doesNotMatch(run([smoke, '--out', out, ...SIZE, '--duration', '1']).out, /Estimate/);
 });
 
 test('a video that cannot be replaced is not lost: it is saved next to it, checked, and the command fails', () => {
