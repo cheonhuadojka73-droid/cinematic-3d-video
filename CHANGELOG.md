@@ -24,6 +24,8 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 - `package.json` has a version, so `npm pack` works in a copy of the repository. It stopped with "Invalid package".
 
 ### Changed
+- The READMEs show what you write and what you get before the setup, with the three strongest examples. All of them are in the new
+  `docs/gallery.md` (and `gallery.tr.md`), each with a prompt to try and a command to start from it.
 - The `product-turntable` example is new: a perfume bottle of thick glass with amber perfume, gold and black lacquer turns on a
   polished floor until its name faces the camera. It also fits tall frames.
 - The starter scene is a film set instead of a torus knot with rings: a clapperboard claps, two light tubes come on and the

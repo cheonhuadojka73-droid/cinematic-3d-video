@@ -12,13 +12,35 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · <a href="#örnekler">Örnekler</a> · <a href="#kurulum">Kurulum</a> · <a href="#ne-isteyebilirsin">Ne isteyebilirsin</a> · <a href="docs/guide.tr.md">Kılavuz</a>
+  <a href="README.md">English</a> · <a href="docs/gallery.tr.md">Galeri</a> · <a href="#kurulum">Kurulum</a> · <a href="#ne-isteyebilirsin">Ne isteyebilirsin</a> · <a href="docs/guide.tr.md">Kılavuz</a>
 </p>
 
 <p align="center">
   <img src="docs/pulse-tr.webp" width="100%" alt="PULSE: hayali bir API izleme aracı için 12 saniyelik lansman filmi"><br>
   <sub>PULSE, hayali bir API izleme aracının lansman filmi: 12 saniye, üç çekim, tamamı kod. Yapan: <a href="https://github.com/250541024">@250541024</a>.</sub>
 </p>
+
+**Sen yazarsın:**
+
+> "AURORA" için 10 saniyelik, parlayan halkalı, yavaş kamera dönüşlü sinematik bir 3D intro yap.
+
+**Bir MP4 alırsın.** Claude sahneyi yazar, birkaç kareye bakıp kontrol eder, videoyu senin bilgisayarında render eder ve sahneyle birlikte
+sana verir. Sonra değişiklik isteyebilirsin ("ışık daha sıcak olsun", "kamera daha yavaş").
+
+## Örnekler
+
+<table>
+  <tr>
+    <td align="center"><a href="examples/golden-hour"><img src="examples/golden-hour/preview.webp" width="440" alt="Gün batımında yelkenli"></a><br><sub>Denizde gün batımı</sub></td>
+    <td align="center" rowspan="2"><a href="examples/vertical-social"><img src="examples/vertical-social/preview.webp" width="296" alt="Dikey sosyal medya reklamı"></a><br><sub>Reels ve Shorts için dikey reklam</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="examples/product-turntable"><img src="examples/product-turntable/preview.webp" width="440" alt="Stüdyo ışığında dönen parfüm şişesi"></a><br><sub>Ürün tanıtımı</sub></td>
+  </tr>
+</table>
+
+**[Hepsi galeride](docs/gallery.tr.md)**, her birinin yanında deneyebileceğin bir istek ve ondan başlamak için bir komut var: `title-reveal`,
+`fly-through`, `3d-title`, `kinetic-type`, `data-bars`, `app-promo`, `podcast-clip`, `audio-reactive` ve `pulse`.
 
 ## Hızlı başlangıç
 
@@ -40,10 +62,15 @@ npx onay isterse `y` yaz:
 npx --allow-git=root github:cumalibilgic/cinematic-3d-video --hello "Ada"
 ```
 
+<details>
+<summary><b>Bir sorun mu çıktı?</b></summary>
+
 - `EALLOWGIT` hatası mı? Komuttaki `--allow-git=root` eksik: npm 12 GitHub'dan yalnızca onunla indirir.
 - PowerShell betik çalıştırmanın kapalı olduğunu mu söylüyor? `npx` yerine `npx.cmd` yaz.
 - `npx` bulunamıyor ya da hatada `git` mi geçiyor? 1. adımdaki Node.js veya git eksiktir ya da terminal hâlâ eskisidir.
-- Başka bir sorunda komutu `--hello "Ada"` yerine `--doctor` ile çalıştır: ffmpeg'i ve tarayıcıyı kontrol eder, eksik olanın nasıl kurulacağını yazar.
+- Başka bir sorunda komutu `--hello "Ada"` yerine `--doctor --deep` ile çalıştır: ffmpeg'i ve tarayıcıyı başlatıp dener, çalışmayanın nasıl düzeltileceğini yazar.
+
+</details>
 
 **3. Skill'i kur.** Sende yoksa [Claude Code](https://code.claude.com/docs)'u kur (ücretli bir Claude planı ya da API hesabı ister).
 Başlat, açıksa yeniden başlat ve şunu yaz:
@@ -52,37 +79,7 @@ Başlat, açıksa yeniden başlat ve şunu yaz:
 /plugin install cinematic-3d-video --marketplace cumalibilgic/cinematic-3d-video
 ```
 
-**4. Bir video iste:**
-
-> "AURORA" için 10 saniyelik, parlayan halkalı, yavaş kamera dönüşlü sinematik bir 3D intro yap.
-
-Claude sahneyi yazar, birkaç kareye bakıp kontrol eder, videoyu render eder ve sana MP4'ü verir.
-
-## Örnekler
-
-<table>
-  <tr>
-    <td align="center"><a href="examples/title-reveal"><img src="examples/title-reveal/preview.webp" width="236" alt="Logo ve başlık açılışı"></a><br><sub>Başlık açılışı</sub></td>
-    <td align="center"><a href="examples/product-turntable"><img src="examples/product-turntable/preview.webp" width="236" alt="Dönen ürün tanıtımı"></a><br><sub>Ürün tanıtımı</sub></td>
-    <td align="center" rowspan="3"><a href="examples/vertical-social"><img src="examples/vertical-social/preview.webp" width="284" alt="Dikey sosyal medya reklamı"></a><br><sub>Reels ve Shorts için dikey reklam</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="examples/fly-through"><img src="examples/fly-through/preview.webp" width="236" alt="Kamera turu"></a><br><sub>Kamera turu</sub></td>
-    <td align="center"><a href="examples/3d-title"><img src="examples/3d-title/preview.webp" width="236" alt="Küplerden 3D başlık"></a><br><sub>3D başlık</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="examples/kinetic-type"><img src="examples/kinetic-type/preview.webp" width="236" alt="Kinetik tipografi"></a><br><sub>Kinetik tipografi</sub></td>
-    <td align="center"><a href="examples/data-bars"><img src="examples/data-bars/preview.webp" width="236" alt="Veri animasyonu"></a><br><sub>Veri animasyonu</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="examples/app-promo"><img src="examples/app-promo/preview.webp" width="236" alt="Ekran görüntülerinden uygulama tanıtımı"></a><br><sub>Ekran görüntülerinden uygulama tanıtımı</sub></td>
-    <td align="center"><a href="examples/podcast-clip"><img src="examples/podcast-clip/preview.webp" width="160" alt="Altyazılı podcast klibi"></a><br><sub>Altyazılı podcast klibi</sub></td>
-    <td align="center"><a href="examples/golden-hour"><img src="examples/golden-hour/preview.webp" width="284" alt="Gün batımında yelkenli"></a><br><sub>Denizde gün batımı</sub></td>
-  </tr>
-</table>
-
-Bir de müziğine göre hareket eden [`audio-reactive`](examples/audio-reactive) sahnesi ve PULSE için beş çekimli başka
-bir lansman filmi olan [`pulse`](examples/pulse) var.
+**4. Bir video iste,** kendi cümlelerinle. [Ne isteyebilirsin](#ne-isteyebilirsin) bölümünde birkaç örnek istek var.
 
 ## Kurulum
 
@@ -169,8 +166,7 @@ Videoyu anlatman yeter, komutları Claude çalıştırır. Başlamak için birka
 - *"YouTube videolarımın üstüne koyabileceğim, 'NOVA' için arka planı saydam bir logo animasyonu."*
 - *"`muzik.mp3` ile birlikte atan soyut bir döngü, Instagram için kare format."*
 
-Claude tam render'dan önce örnek karelere bakar. Böylece uzun render'ı beklemeden görünümü yönlendirebilirsin ("ışık
-daha sıcak olsun", "kamera daha yavaş").
+[Galeride](docs/gallery.tr.md) her örnek için bir istek var.
 
 ## Nasıl çalışıyor
 
@@ -195,6 +191,7 @@ buraya eklenebilir.
 
 ## Daha fazlası
 
+- [Galeri](docs/gallery.tr.md): bütün örnekler, istek ve komutlarıyla
 - [Kılavuz](docs/guide.tr.md): elle render alma, sık kullanılan seçenekler, örnekler, repo içeriği, bilinen sınırlar
 - [Sayfa sözleşmesi](references/contract.md) (İngilizce): Three.js olsun olmasın, kendi web sayfanı render etme
 - [Sorun giderme](references/troubleshooting.md) (İngilizce): siyah kareler, yavaş render, QA uyarıları

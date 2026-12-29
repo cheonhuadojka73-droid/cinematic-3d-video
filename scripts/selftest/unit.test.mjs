@@ -237,6 +237,33 @@ test('the examples list in the self-test matches examples/, SKILL.md and both RE
   }
 });
 
+test('both galleries show every example, with its preview and the command that starts from it', () => {
+  for (const doc of ['docs/gallery.md', 'docs/gallery.tr.md']) {
+    const text = fs.readFileSync(path.join(root, doc), 'utf8');
+    for (const n of EXAMPLES) {
+      assert.ok(text.includes(`--init my-video --example ${n}\n`) || text.includes(`--init my-video --example ${n}\r\n`), `${doc}: no command for ${n}`);
+      if (fs.existsSync(path.join(root, 'examples', n, 'preview.webp'))) assert.ok(text.includes(`../examples/${n}/preview.webp`), `${doc}: no preview of ${n}`);
+    }
+  }
+});
+
+test('links between the READMEs, the docs and the references lead somewhere', () => {
+  const read = (f) => fs.readFileSync(f, 'utf8').replace(/^```[\s\S]*?^```/gm, '');
+  // As GitHub makes them: lower case, letters of any language, digits, - and _ stay, a space becomes -.
+  const anchors = (f) => [...read(f).matchAll(/^#+ (.+?)\r?$/gm)].map((m) => m[1].toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s_-]/gu, '').replace(/ /g, '-'));
+  const docs = ['README.md', 'README.tr.md', 'CONTRIBUTING.md', 'SECURITY.md', ...['docs', 'references'].flatMap((d) => fs.readdirSync(path.join(root, d)).filter((f) => f.endsWith('.md')).map((f) => `${d}/${f}`))];
+  for (const doc of docs) {
+    const from = path.join(root, doc);
+    for (const [, a, b] of read(from).matchAll(/\]\(([^)\s]+)\)|(?:href|src)="([^"]+)"/g)) {
+      const link = a ?? b;
+      if (/^[a-z]+:/i.test(link)) continue;
+      const [file, anchor] = link.split('#'), to = file ? path.resolve(path.dirname(from), decodeURIComponent(file)) : from;
+      assert.ok(fs.existsSync(to), `${doc} links to ${link}, which does not exist`);
+      if (anchor) assert.ok(anchors(to).includes(decodeURIComponent(anchor)), `${doc} links to ${link}, but there is no such heading`);
+    }
+  }
+});
+
 test('evals: options, prompts and the --dry-run plan', async () => {
   const ev = await evals();
   const o = ev.parseArgs(['--ref', 'v0.4.0', '--ref=main', '--model', 'claude-opus-5-5', '--prompts', 'title-reveal, fly-through']);

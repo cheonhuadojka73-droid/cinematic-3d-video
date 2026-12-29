@@ -64,7 +64,7 @@ the top of `render.mjs`.
   `qa`, `unit`, and `lib` for the modules in `scripts/lib/`, mostly without Chrome and in about ten seconds), share `helpers.mjs`, and `scripts/selftest.mjs` runs the files in parallel; pass
   `--test-name-pattern="..."` to run some of them, or `SELFTEST_CONCURRENCY=1` for one file at a time.
 - When a user-visible option changes, update `docs/guide.md`, `docs/guide.tr.md` and `references/`. Keep both READMEs short:
-  they are the front page, details go in the guide.
+  they are the front page, details go in the guide. A new example goes in both galleries (`docs/gallery.md`, `docs/gallery.tr.md`).
 - A change meant to make the skill cheaper, faster or better (`SKILL.md`, `references/`, the starter) should come
   with numbers: run `evals/run.mjs` on the main branch and on yours with the same model (see
   [evals/README.md](evals/README.md); it costs money, so start with `--dry-run`).

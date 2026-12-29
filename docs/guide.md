@@ -137,6 +137,8 @@ strength as in the final video, add a still near the end of the video.
 
 ## Render the examples
 
+The [gallery](gallery.md) shows them, with a prompt for each.
+
 The examples share the starter's `lib/`, so render them from the repository root with `--root .`:
 
 ```bash
