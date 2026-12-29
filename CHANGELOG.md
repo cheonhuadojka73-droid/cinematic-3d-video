@@ -4,6 +4,9 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 
 ## [Unreleased]
 
+### Added
+- The gallery shows the `audio-reactive` example, with a short MP4 to play with sound. The music is made from formulas for this video.
+
 ## [0.16.0] - 2026-12-29
 
 Finding the right movement takes less waiting: `--draft` makes a quick, rough version of any render, and every longer render says how long

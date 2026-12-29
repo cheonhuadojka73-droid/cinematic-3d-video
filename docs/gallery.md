@@ -143,7 +143,9 @@ npx --allow-git=root github:cumalibilgic/cinematic-3d-video --init my-video --ex
 
 ## Music visual
 
-[`audio-reactive`](../examples/audio-reactive), 5 s. A stage that pulses with the music. There is no preview, because it needs a track: give it yours with `--audio track.mp3`.
+<a href="../examples/audio-reactive/preview.mp4"><img src="../examples/audio-reactive/preview.webp" width="480" alt="A stage with glowing rings and bars that move with the music"></a>
+
+[`audio-reactive`](../examples/audio-reactive), 5 s. A stage that pulses with the music. Give it your track with `--audio track.mp3`. **[Play it with sound](../examples/audio-reactive/preview.mp4)**
 
 > An abstract loop that pulses with `track.mp3`, square format for Instagram.
 

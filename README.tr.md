@@ -42,6 +42,8 @@ sana verir. Sonra değişiklik isteyebilirsin ("ışık daha sıcak olsun", "kam
 **[Hepsi galeride](docs/gallery.tr.md)**, her birinin yanında deneyebileceğin bir istek ve ondan başlamak için bir komut var: `title-reveal`,
 `fly-through`, `3d-title`, `kinetic-type`, `data-bars`, `app-promo`, `podcast-clip`, `audio-reactive` ve `pulse`.
 
+Videolara müzik ve ses efekti de eklenebilir: [birini sesli izle](examples/audio-reactive/preview.mp4).
+
 ## Hızlı başlangıç
 
 **1. Araçları kur.** Sende olanları atla, sonra yeni bir terminal aç.
