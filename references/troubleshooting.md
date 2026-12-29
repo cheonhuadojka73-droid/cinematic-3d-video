@@ -118,7 +118,11 @@ checks came to their limits.
   28-thread machine 4 workers rendered the starter 2.1x faster on a GPU and 1.7x faster on software WebGL (at
   640x360); more than 4 was slower again, and with 4 CPU threads 2 workers were best. Each worker is a Chrome using about 1 GB at 1080p (2 GB
   with `--scale 2`). Give a number (`--workers 2`) to override it.
-- Lower the cost per frame: `--scale 1` while iterating, shadow `mapSize` 1024, fewer particles, and `bloom: null` in
+- While iterating, add `--draft` to the final command: half the resolution, at most 15 fps, no motion blur, written to
+  `<name>.draft.mp4`. It saves most against `--scale 2`, `--blur` and software WebGL. On an RTX 4070 laptop
+  `product-turntable` took 5.5 s in total, instead of 18 s with `--scale 2` or 9.5 s without. With `--gl software`, 0.4 s of
+  `golden-hour` took 8 s instead of 18 s.
+- Lower the cost per frame: `--scale 1`, shadow `mapSize` 1024, fewer particles, and `bloom: null` in
   `createStage()` if the shot does not need the glow (the starter has no setting for the bloom resolution).
 - `--crf 18 --preset veryfast` is the default; slower presets cost minutes for tiny gains. For small files raise `--crf` (23-28).
 - Time budget: `frames x seconds-per-frame`. Measure with `--stills` or a 2-second `--start/--end` range first.

@@ -6,6 +6,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { sharePlan, writeShare } from '../lib/encode.mjs';
 import { capture } from '../lib/chrome.mjs';
+import { draftOptions } from '../lib/draft.mjs';
 import { makeWorkDir, placeVideo } from '../lib/util.mjs';
 import { probe, qaJson, run, SIZE, smoke, tmp, workFolders, writeScene } from './helpers.mjs';
 
@@ -22,6 +23,33 @@ test('placeVideo replaces the old video, and keeps the new one when the old one 
   assert.equal(await placeVideo(make('two'), at('b.mp4'), quick), at('b.new-2.mp4'));
   assert.equal(fs.readFileSync(at('b.new.mp4'), 'utf8'), 'one');
   await assert.rejects(placeVideo(at('missing.mp4'), at('c.mp4'), quick), /ENOENT/);
+});
+
+test('--draft overrides the slow options, keeps the others and gives the video a name of its own', () => {
+  const { options, note } = draftOptions({ _: ['a.html'], draft: true, fps: '60', scale: '2', blur: '8', gif: true, poster: true, size: '4k', audio: 'a.mp3', out: 'out/film.webm' });
+  assert.deepEqual(options, { _: ['a.html'], draft: true, fps: '15', scale: '0.5', size: '4k', audio: 'a.mp3', out: path.join('out', 'film.draft.webm') });
+  assert.match(note, /15 fps at 0\.5x.*without --blur, --poster, --gif/);
+  const draft = (o) => draftOptions({ _: [], ...o }).options;
+  assert.deepEqual([undefined, '24', '25', '10'].map((fps) => draft({ fps }).fps), ['15', '12', '12.5', '10']);
+  assert.equal(draft({ scale: '0.25' }).scale, '0.25');
+  assert.equal(draft({}).out, 'out.draft.mp4');
+  assert.equal(draft({ alpha: true }).out, 'out.draft.webm');
+  assert.equal(draft({ out: 'film.draft.mp4' }).out, 'film.draft.mp4');
+  assert.throws(() => draft({ stills: '0,1' }), /does not go with --stills/);
+  assert.throws(() => draft({ out: 'f_%05d.png' }), /--draft makes a video/);
+  assert.throws(() => draft({ fps: 'x' }), /--fps must be a finite number/);
+});
+
+test('--draft renders at the full size with fewer frames, and leaves the finished video alone', () => {
+  const out = path.join(tmp, 'film.mp4');
+  fs.writeFileSync(out, 'finished');
+  const r = run([smoke, '--draft', '--out', out, '--width', '640', '--height', '360', '--duration', '1', '--scale', '2', '--blur', '4', '--gif']);
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /captured at 0\.5x\), 15 fps/);
+  const { video } = probe(path.join(tmp, 'film.draft.mp4'));
+  assert.deepEqual([video.width, video.height, video.r_frame_rate, Number(video.nb_read_frames)], [640, 360, '15/1', 15]);
+  assert.equal(fs.readFileSync(out, 'utf8'), 'finished');
+  assert.deepEqual(fs.readdirSync(tmp).filter((f) => f.startsWith('film.')).sort(), ['film.draft.mp4', 'film.mp4']);
 });
 
 test('a video that cannot be replaced is not lost: it is saved next to it, checked, and the command fails', () => {

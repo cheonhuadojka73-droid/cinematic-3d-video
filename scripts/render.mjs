@@ -34,6 +34,9 @@
  *   --fps 30                     frames per second
  *   --duration 8                 seconds; default is window.__duration set by the scene
  *   --start 0 --end 4            render only a time range (seconds)
+ *   --draft                      a quick, rough video to judge movement and timing: half the resolution, at most 15 fps,
+ *                                without --blur, --poster, --gif and --share. Add it to the final command; it writes
+ *                                <name>.draft.mp4 and leaves <name>.mp4 alone
  *   --scale 1                    render at N x size and downscale (2 = 4x supersampling, smoother edges)
  *   --crf 18 --preset veryfast   x264 quality (lower = better) and speed
  *   --audio track.mp3            mux an audio file (a longer one is cut to the video length)
@@ -104,6 +107,7 @@ import { capture, openSession, evaluate, SLOW_CAPTURE, captureSpeed, warmUp, aut
 import { analyseAudio, mixCues, muxSound, readSoundCues } from './lib/audio.mjs';
 import { SOUND_LIST } from './lib/sounds.mjs';
 import { encoderArgs, faststartArgs, sharePlan, writeGif, writeShare } from './lib/encode.mjs';
+import { draftOptions } from './lib/draft.mjs';
 import { checkFrameOptions, findFrames, renderFrames } from './lib/frames.mjs';
 import { runDeepChecks } from './lib/doctor-deep.mjs';
 import { missingFonts, fontLines } from './lib/fonts.mjs';
@@ -146,6 +150,12 @@ async function main() {
   if (fromFrames) checkFrameOptions(o);
   else if (o._.length > 1) die(`one scene at a time, but also got "${o._[1]}". Name the output with --out, and put a path with spaces in quotes`);
   else if (!fs.existsSync(scene)) die(`scene file not found: ${scene}`);
+
+  if (o.draft) {
+    const draft = draftOptions(o);
+    o = draft.options;
+    console.error(draft.note);
+  }
 
   if (o.root === true || (o.root !== undefined && !String(o.root).trim())) die('--root needs a folder path');
   const root = path.resolve(o.root ?? path.dirname(scene ?? '.'));
