@@ -103,7 +103,7 @@ checks came to their limits.
   | `audio-reactive` (no `--audio`) | 5 s, 150 frames | 22-24 s | 12 s | 10-19 s | 8-15 s |
   | `3d-title` | 6 s, 180 frames | 31 s | 19-20 s | 11-22 s | 9-18 s |
   | `data-bars` | 7 s, 210 frames | 24-25 s | 16 s | 12-21 s | 10-17 s |
-  | `vertical-social` | 7 s, 210 frames | 21-25 s | 15 s | 12-20 s | 11-16 s |
+  | `vertical-social` (AMD: the scene before 0.16) | 7 s, 210 frames | 21-25 s | 15 s | 21 s | 18 s |
   | `kinetic-type` | 9 s, 270 frames | 27-28 s | 19-20 s | 15-24 s | 13-21 s |
 
   `vertical-social` at its own size (`--size vertical`, 1080x1920) took 23 s, 15 s of it frames. With

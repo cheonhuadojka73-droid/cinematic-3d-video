@@ -31,6 +31,8 @@ All notable changes to this project are listed here. Versions follow [Semantic V
   `references/looks.md` gives its values for the new scene. Folders made earlier with `--init` do not change.
 - The READMEs start with the tools, now also for Linux and with git, which both `npx` and the plugin need; the Install section
   points there. CONTRIBUTING lists git too.
+- The `vertical-social` example is new: a steel bottle lands, comes in three colours with the offer and ends on the call to action, in
+  three shots with hard cuts. Its colours stay as bright as written, and it has a layout for wide frames.
 - The guides show how to start a scene from a ready-made look with `npx ... --init my-video --look dark-studio`, and how to
   run the printed commands later.
 - The guides and `references/formats.md` and `contract.md` say that the `--serve` preview ignores the music, so `audio(t)` gives zeros there,
