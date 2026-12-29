@@ -6,8 +6,8 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { sharePlan, writeShare } from '../lib/encode.mjs';
 import { capture } from '../lib/chrome.mjs';
-import { placeVideo } from '../lib/util.mjs';
-import { probe, qaJson, run, SIZE, smoke, tmp, writeScene } from './helpers.mjs';
+import { makeWorkDir, placeVideo } from '../lib/util.mjs';
+import { probe, qaJson, run, SIZE, smoke, tmp, workFolders, writeScene } from './helpers.mjs';
 
 test('placeVideo replaces the old video, and keeps the new one when the old one cannot be replaced', async () => {
   const dir = path.join(tmp, 'place'), at = (f) => path.join(dir, f), quick = { tries: 2, waitMs: 1 };
@@ -32,7 +32,7 @@ test('a video that cannot be replaced is not lost: it is saved next to it, check
   assert.match(r.out, /could not replace .*busy\.mp4.*saved as .*busy\.new\.mp4/);
   assert.equal(Number(probe(saved).video.nb_read_frames), 15);
   assert.equal(qaJson(`${out}.qa.json`).file, saved);
-  assert.ok(!fs.existsSync(`${out}.work`));
+  assert.deepEqual(workFolders(out), []);
 });
 
 test('an error in the middle of a render ends the command and leaves nothing behind', () => {
@@ -41,7 +41,29 @@ test('an error in the middle of a render ends the command and leaves nothing beh
   const r = run([scene, '--out', out, ...SIZE, '--workers', '2'], { timeout: 90000 });
   assert.equal(r.code, 1, `exit code ${r.code} (null: still running after 90 s)\n${r.out}`);
   assert.match(r.out, /boom/);
-  assert.ok(!fs.existsSync(out) && !fs.existsSync(`${out}.work`));
+  assert.ok(!fs.existsSync(out));
+  assert.deepEqual(workFolders(out), []);
+});
+
+test('a render never touches a folder the user has at <out>.work, also when the scene breaks', () => {
+  const broken = writeScene('breaks-at-once', '<!doctype html><script>throw new Error("boom");</script>');
+  for (const [name, args, code] of [['kept-ok', [smoke, '--duration', '0.2'], 0], ['kept-broken', [broken], 1]]) {
+    const out = path.join(tmp, `${name}.mp4`), mine = path.join(`${out}.work`, 'keep.txt');
+    fs.mkdirSync(`${out}.work`);
+    fs.writeFileSync(mine, 'mine');
+    const r = run([...args, '--out', out, ...SIZE]);
+    assert.equal(r.code, code, r.out);
+    assert.equal(fs.readFileSync(mine, 'utf8'), 'mine', name);
+    assert.deepEqual(workFolders(out), [`${name}.mp4.work`], 'only the user\'s folder is left');
+  }
+});
+
+test('makeWorkDir gives every render its own folder, and makes the folder of the video', () => {
+  const out = path.join(tmp, 'new folder', 'a.mp4');
+  const [a, b] = [makeWorkDir(out), makeWorkDir(out)];
+  assert.notEqual(a, b);
+  assert.deepEqual([a, b].map((d) => path.dirname(d)), [path.dirname(out), path.dirname(out)]);
+  assert.deepEqual([a, b].flatMap((d) => fs.readdirSync(d)), []);
 });
 
 test('a screenshot that Chrome refuses once is taken again; other errors are not repeated', async () => {

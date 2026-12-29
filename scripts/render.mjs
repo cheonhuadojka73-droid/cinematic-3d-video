@@ -92,7 +92,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { once } from 'node:events';
-import { die, placedElsewhere, placeVideo, withTimeout } from './lib/util.mjs';
+import { die, makeWorkDir, placedElsewhere, placeVideo, withTimeout } from './lib/util.mjs';
 import { parseArgs, parseNumberOpt, parseSizeOpt, stillName } from './lib/cli.mjs';
 import { initProject, nextSteps, sceneHints } from './lib/init.mjs';
 import { helloOptions, helloDone } from './lib/hello.mjs';
@@ -304,7 +304,7 @@ async function main() {
 
   const sessions = [];
   const children = new Set();
-  const workDir = stills || check || sequence ? null : `${path.resolve(out)}.work`;
+  let workDir = null; // made by this render just before the first frame, so cleanup never deletes anything else
   let soundDir = null; // the premixed --sfx track, deleted with the rest
   let cleaned = false;
   const cleanup = async () => {
@@ -549,10 +549,7 @@ async function main() {
     // workers is 3+3+3, not 3+3+3+0): ffmpeg fails on an empty input.
     const per = Math.ceil(total / Math.min(nWorkers, total));
     nWorkers = Math.ceil(total / per);
-    if (workDir) {
-      fs.rmSync(workDir, { recursive: true, force: true });
-      fs.mkdirSync(workDir, { recursive: true });
-    }
+    if (!stills && !check && !sequence) workDir = makeWorkDir(out);
     fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
 
     const faststart = faststartArgs({ ext, alpha });

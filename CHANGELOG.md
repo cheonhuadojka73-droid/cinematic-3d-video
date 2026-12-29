@@ -12,6 +12,8 @@ All notable changes to this project are listed here. Versions follow [Semantic V
   mirrored in the water, and the new vignette and grain.
 
 ### Fixed
+- A render no longer deletes a folder named like the video plus `.work` (`video.mp4.work`) that was already there. The temporary
+  folder now gets a name of its own each time, so two renders to the same name cannot disturb each other's parts either.
 - `npx ... --init my-video --example app-promo` (or `podcast-clip`) brings the example's pictures and captions. They were missing from
   what npx downloads, so the new scene stopped with an error.
 - The `npx` commands in the READMEs and guides work with npm 12, which refuses packages from GitHub unless `--allow-git=root` is given.

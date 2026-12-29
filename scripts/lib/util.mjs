@@ -8,6 +8,16 @@ export const die = (msg) => { throw new Error(msg); };
 export const withTimeout = (p, ms, msg) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(msg)), ms).unref())]);
 
 /**
+ * A new, empty folder next to `out` for the unfinished video (the same disk, so the finished one is only renamed). Its name
+ * ends in random letters: a folder that is already there is never touched, and two renders cannot get the same one.
+ */
+export function makeWorkDir(out) {
+  const target = path.resolve(out);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  return fs.mkdtempSync(`${target}.work-`);
+}
+
+/**
  * Moves a finished video to its name and returns the path it got. Windows refuses to replace a file that a player or an
  * editor has open, and a render can take an hour: then the video goes next to it (video.new.mp4) instead of being lost.
  */

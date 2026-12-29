@@ -8,7 +8,7 @@ import { analyseAudio, mixCues, muxSound } from './audio.mjs';
 import { encoderArgs, faststartArgs, sharePlan, writeGif, writeShare } from './encode.mjs';
 import { qaPicture, qaVideoFrames } from './qa-picture.mjs';
 import { qaReport } from './qa-report.mjs';
-import { die, placedElsewhere, placeVideo } from './util.mjs';
+import { die, makeWorkDir, placedElsewhere, placeVideo } from './util.mjs';
 
 // Options that steer Chrome or the scene. The frames are finished pictures, so these would silently do nothing.
 const SCENE_ONLY = ['stills', 'sheet', 'check', 'serve', 'port', 'root', 'size', 'width', 'height', 'scale', 'blur', 'shutter', 'workers', 'gl',
@@ -85,8 +85,7 @@ export async function renderFrames(src, { out, outBase, ext, fps, alpha, crf, pr
   const t0 = i0 / fps, t1 = i1 / fps, share = { maxMB: shareMB, seconds: total / fps, width, height, fps, sound: Boolean(musicFile || sfx) };
   if (shareMB) sharePlan(share);
 
-  const workDir = `${path.resolve(out)}.work`;
-  let soundDir = null, ff = null;
+  let workDir = null, soundDir = null, ff = null;
   const cleanup = () => {
     try { ff?.kill(); } catch { /* already exited */ }
     for (const d of [workDir, soundDir]) if (d) { try { fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch { /* ignore */ } }
@@ -95,8 +94,7 @@ export async function renderFrames(src, { out, outBase, ext, fps, alpha, crf, pr
   process.once('SIGINT', onSignal);
   process.once('SIGTERM', onSignal);
   try {
-    fs.rmSync(workDir, { recursive: true, force: true });
-    fs.mkdirSync(workDir, { recursive: true });
+    workDir = makeWorkDir(out);
     let audioFile = musicFile, from = audioStart, audio = null;
     if (sfx) {
       soundDir = fs.mkdtempSync(path.join(os.tmpdir(), 'c3v-sound-'));
