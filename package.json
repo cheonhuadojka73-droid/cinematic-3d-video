@@ -1,6 +1,6 @@
 {
   "name": "cinematic-3d-video",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "private": true,
   "description": "Claude skill that writes a Three.js scene and renders it to an MP4 with headless Chrome and ffmpeg. No dependencies.",
   "license": "MIT",
