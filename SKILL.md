@@ -46,7 +46,10 @@ node <skill-dir>/scripts/render.mjs <skill-dir>/templates/smoke-test.html --out 
    `references/cinematography.md` in full, and in `references/looks.md` the table and the one look the brief points to
    (six tested looks with exact values). Skipping them is how a video ends up looking like a tech demo. For Three.js, run
    `node <skill-dir>/scripts/render.mjs --init <folder>`: it copies `templates/starter/` into a new folder of the working
-   directory. Edit `index.html` there.
+   directory. Edit `index.html` there. When the brief is close to one of the examples below, start from it with
+   `--init <folder> --example <name>`; for a product, app or social clip a ready-made look can be closer:
+   `--init <folder> --look dark-studio`, `bright-minimal` or `bold-pop`. Both bring all the files they need. Replace the object,
+   text and colours with those of the brief: the user asked for their video, not for the example.
    It already has the renderer, tone mapping, studio reflections, bloom, shadows, seeded particles, a camera path,
    an HTML title overlay and the timeline hook. Replace the hero object, palette, camera path and text; keep the plumbing.
 3. **Verify the contract and look at stills before rendering video.** Run `--check` first to confirm WebGL,
@@ -111,6 +114,9 @@ GIF/WebM copies: read `references/formats.md`. Never re-render for a format chan
 **Sound:** a silent video feels unfinished. When the user has no track and did not ask for silence, add a few built-in sounds at
 the cuts and reveals (`--sfx cues.json` with `{ "sound": "whoosh", "at": 1.2 }`, see `references/formats.md`) and say that you did.
 
+**Speech:** when the user has a voice track with an SRT or WebVTT file, draw it with `lib/captions.js` ("Captions" in
+`references/formats.md`). **Chats and mail:** `--share` also writes a copy of at most 10 MB.
+
 ## 5. Three.js or Blender
 
 | The brief is about | Path | Render time for 10 s |
@@ -145,8 +151,11 @@ Blender video is an HTML page rendered with `--alpha` and laid over the frames w
 | `examples/vertical-social/index.html` | Reels/TikTok/Shorts ads: product drop, offer, call-to-action card in the safe area |
 | `examples/kinetic-type/index.html` | kinetic typography: words built letter by letter, any aspect ratio |
 | `examples/3d-title/index.html` | a 3D title (cubes, no font file) that flies in; `trackText` so `--qa` checks it |
+| `examples/app-promo/index.html` | an app promo from the user's screenshots, one sentence per screen |
+| `examples/podcast-clip/index.html` | podcast and voice clips: a wave that follows `--audio`, captions from an SRT file |
+| `examples/golden-hour/index.html` | warm, emotional scenes outdoors: sky and water from shaders, vignette and grain |
 | `examples/data-bars/index.html` | animated data: bars grow, counters tick up, HTML labels follow the 3D bars |
 | `scripts/render.mjs` | all options: `node scripts/render.mjs --help` |
 
 The examples load the starter's `lib/` and Three.js from `../../templates/starter/`, so in place they render from the
-skill folder with `--root .`. To use one outside this repository, copy `templates/starter/`, replace its `index.html` with the example's and change every `../../templates/starter/` in it to `./`.
+skill folder with `--root .`. To work on one, copy it with `--init <folder> --example <name>`; never edit it in the skill folder.

@@ -173,6 +173,13 @@ test('SKILL.md points to files that exist, and references/looks.md has its six l
   }
 });
 
+test('SKILL.md names every example and every ready-made look, so Claude can pick them', () => {
+  const skill = fs.readFileSync(path.join(root, 'SKILL.md'), 'utf8');
+  const folders = (d) => fs.readdirSync(path.join(root, d), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+  for (const name of folders('examples')) assert.ok(skill.includes(`examples/${name}/index.html`), `SKILL.md does not list the example ${name}`);
+  for (const name of folders('templates/looks')) assert.ok(skill.includes(`\`${name}\``) || skill.includes(`--look ${name}`), `SKILL.md does not name the look ${name}`);
+});
+
 test('the plugin manifest is ready for the plugin directory: version, name, icon, no export-ignore', () => {
   const json = (f) => JSON.parse(fs.readFileSync(path.join(root, '.claude-plugin', f), 'utf8'));
   const plugin = json('plugin.json'), entry = json('marketplace.json').plugins[0];
