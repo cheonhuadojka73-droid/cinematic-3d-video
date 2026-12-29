@@ -16,6 +16,8 @@ All notable changes to this project are listed here. Versions follow [Semantic V
   folder now gets a name of its own each time, so two renders to the same name cannot disturb each other's parts either.
 - `npx ... --init my-video --example app-promo` (or `podcast-clip`) brings the example's pictures and captions. They were missing from
   what npx downloads, so the new scene stopped with an error.
+- A scene can no longer read files outside its folder (or `--root`) through a link in that folder. The message names the link; a
+  scene that shares files through one needs them copied, or `--root` with a folder that holds both.
 - The `npx` commands in the READMEs and guides work with npm 12, which refuses packages from GitHub unless `--allow-git=root` is given.
 
 ### Changed

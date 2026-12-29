@@ -21,7 +21,8 @@ export function startServer(root, port = 0, preview = null) {
   };
   const statOrNull = (p) => { try { return fs.statSync(p); } catch { return null; } };
   const base = path.resolve(root);
-  const inside = base.endsWith(path.sep) ? base : base + path.sep; // a drive or file system root already ends in one
+  const within = (dir, file) => file === dir || file.startsWith(dir.endsWith(path.sep) ? dir : dir + path.sep); // a drive or file system root already ends in one
+  const realBase = fs.realpathSync.native(base); // the folder itself may be reached through a link (/tmp on macOS)
   // A file that exists but cannot be read (locked, no permission) fails only once it is opened, after the headers. Without
   // a listener that error would end the whole render, so the request is dropped and the page reports a failed load.
   const send = (stream, res) => stream.on('error', (e) => { console.error(`could not read ${stream.path}: ${e.code}`); res.destroy(); }).pipe(res);
@@ -32,11 +33,18 @@ export function startServer(root, port = 0, preview = null) {
       if (pathname.includes('\0')) { res.writeHead(400); return res.end('bad request'); }
       if (preview?.handle(req, res, pathname)) return;
       const file = path.resolve(path.join(base, pathname));
-      if (file !== base && !file.startsWith(inside)) { res.writeHead(403); return res.end(); }
+      if (!within(base, file)) { res.writeHead(403); return res.end(); }
       let target = file;
       let st = statOrNull(target);
       if (st?.isDirectory()) { target = path.join(target, 'index.html'); st = statOrNull(target); }
       if (!st || st.isDirectory()) { res.writeHead(404); return res.end('not found'); }
+      // A link inside the folder can lead out of it, and a scene somebody else wrote could bring one along.
+      const real = fs.realpathSync.native(target);
+      if (!within(realBase, real)) {
+        console.error(`refused ${pathname}: it is a link to ${real}, outside the served folder. Copy the files into the scene's folder, or pass --root with a folder that holds both`);
+        res.writeHead(403);
+        return res.end('outside the served folder');
+      }
       preview?.served(target);
       const size = st.size;
       const isHead = req.method === 'HEAD';

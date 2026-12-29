@@ -295,6 +295,32 @@ test('server: handles HEAD, bad URIs, null bytes, 404 and extra MIME types', asy
   }
 });
 
+test('server: a link that leads out of the served folder is refused, one that stays inside works', async () => {
+  const { startServer } = await import('../lib/server.mjs');
+  const dir = path.join(tmp, 'server-links'), scene = path.join(dir, 'scene'), log = console.error, printed = [];
+  for (const d of ['private', 'scene/models']) fs.mkdirSync(path.join(dir, d), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'private', 'a.txt'), 'secret');
+  fs.writeFileSync(path.join(scene, 'models', 'a.txt'), 'model');
+  // On Windows a junction needs no administrator rights; other systems ignore the type.
+  fs.symlinkSync(path.join(dir, 'private'), path.join(scene, 'out'), 'junction');
+  fs.symlinkSync(path.join(scene, 'models'), path.join(scene, 'in'), 'junction');
+  fs.symlinkSync(scene, path.join(dir, 'linked-scene'), 'junction');
+  const get = async (root, file) => {
+    const { server, port } = await startServer(root);
+    try { const r = await fetch(`http://127.0.0.1:${port}/${file}`); return [r.status, await r.text()]; } finally { server.close(); }
+  };
+  console.error = (line) => printed.push(line);
+  try {
+    const [status, text] = await get(scene, 'out/a.txt');
+    assert.equal(status, 403);
+    assert.doesNotMatch(text, /secret/);
+    assert.match(printed.join('\n'), /refused \/out\/a\.txt: it is a link to .*private.*--root/);
+    assert.deepEqual(await get(scene, 'in/a.txt'), [200, 'model']);
+    assert.deepEqual(await get(path.join(dir, 'linked-scene'), 'models/a.txt'), [200, 'model'], 'the served folder may be a link itself');
+    assert.deepEqual(await get(dir, 'scene/out/a.txt'), [200, 'secret'], '--root with both folders allows it');
+  } finally { console.error = log; }
+});
+
 test('server: a drive root as the folder, and a file that cannot be read, do not break it', async () => {
   const { startServer } = await import('../lib/server.mjs');
   const dir = path.join(tmp, 'server-unreadable');

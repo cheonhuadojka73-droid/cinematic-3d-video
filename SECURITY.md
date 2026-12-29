@@ -13,7 +13,8 @@ Fixes go into the newest [release](https://github.com/cumalibilgic/cinematic-3d-
 - **A scene is a program.** Rendering a page runs its JavaScript in a headless Chrome with a new, empty profile, without your
   logins, cookies or extensions. The page can still use the network, so read a scene from someone else before you render it.
 - **The page can read the folder it is in.** The renderer serves the scene's folder, or the one given with `--root`, to the page.
-  Do not point `--root` at a folder with private files when you render a scene you did not write.
+  Do not point `--root` at a folder with private files when you render a scene you did not write. A link in the folder that
+  leads out of it is refused.
 - **Only your computer can connect.** The server listens on `127.0.0.1`, during a render and with `--serve`.
 - **Remote files are kept.** What a scene downloads is stored in `~/.cache/cinematic-3d-video` and used again; `--no-cache` turns
   that off. The starter and the examples download nothing.
