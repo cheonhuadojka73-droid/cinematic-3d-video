@@ -4,6 +4,13 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-29
+
+Finding the right movement takes less waiting: `--draft` makes a quick, rough version of any render, and every longer render says how long
+it will take before it starts. A new gallery shows all examples with a prompt for each, and two of the oldest were made again. This
+version also fixes a render that could delete a folder of yours, and a scene that could read files outside its folder. Existing scenes
+need no change, except one that loads files through a link to another folder: it needs copies, or a wider `--root`.
+
 ### Added
 - `createStage({ vignette, grain, dof })`: darker corners, film grain and depth of field, all off by default and left out of
   transparent video. The grain changes every frame but is the same for the same time, so renders repeat. `stage.setFocus(d)`
@@ -651,7 +658,8 @@ First tagged release.
 - The Blender template no longer uses `use_nodes` on Blender 5 (deprecated, removed in 6.0) and enables only the
   devices of the chosen GPU backend.
 
-[Unreleased]: https://github.com/cumalibilgic/cinematic-3d-video/compare/v0.15.0...HEAD
+[Unreleased]: https://github.com/cumalibilgic/cinematic-3d-video/compare/v0.16.0...HEAD
+[0.16.0]: https://github.com/cumalibilgic/cinematic-3d-video/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/cumalibilgic/cinematic-3d-video/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/cumalibilgic/cinematic-3d-video/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/cumalibilgic/cinematic-3d-video/compare/v0.12.0...v0.13.0
