@@ -188,6 +188,15 @@ test('the plugin manifest is ready for the plugin directory: version, name, icon
   assert.ok(!fs.existsSync(attributes) || !/export-(ignore|subst)/.test(fs.readFileSync(attributes, 'utf8')), 'the directory refuses export-ignore');
 });
 
+test('package.json has the version of the renderer, and npm can pack it', () => {
+  const version = spawnSync(process.execPath, [render, '--version'], { encoding: 'utf8' }).stdout.trim();
+  assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version, version);
+  // In a shell, because npm is a .cmd file on Windows. Without a version npm refuses the package.
+  const r = spawnSync('npm pack --dry-run', { cwd: root, encoding: 'utf8', shell: true });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, new RegExp(`cinematic-3d-video-${version.replaceAll('.', '\\.')}\\.tgz`));
+});
+
 test('the release zip command in CONTRIBUTING.md leaves out the evals and preview images, and nothing else', { skip: !fs.existsSync(path.join(root, '.git')) && 'not a git checkout' }, () => {
   const command = /git archive --format=zip .* vX\.Y\.Z -- (.+)/.exec(fs.readFileSync(path.join(root, 'CONTRIBUTING.md'), 'utf8'))[1];
   assert.ok(fs.readFileSync(path.join(root, '.github', 'workflows', 'release.yml'), 'utf8').includes(`HEAD -- ${command.trim()}`), 'release.yml builds the same zip');

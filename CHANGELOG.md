@@ -19,6 +19,7 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 - A scene can no longer read files outside its folder (or `--root`) through a link in that folder. The message names the link; a
   scene that shares files through one needs them copied, or `--root` with a folder that holds both.
 - The `npx` commands in the READMEs and guides work with npm 12, which refuses packages from GitHub unless `--allow-git=root` is given.
+- `package.json` has a version, so `npm pack` works in a copy of the repository. It stopped with "Invalid package".
 
 ### Changed
 - The starter scene is a film set instead of a torus knot with rings: a clapperboard claps, two light tubes come on and the
