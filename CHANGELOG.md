@@ -33,6 +33,8 @@ All notable changes to this project are listed here. Versions follow [Semantic V
   run the printed commands later.
 - The guides and `references/formats.md` and `contract.md` say that the `--serve` preview ignores the music, so `audio(t)` gives zeros there,
   and how to check a music scene with `--audio` on stills or a short clip.
+- `SKILL.md` tells Claude about `--init --example` and `--look`, the `app-promo`, `podcast-clip` and `golden-hour` examples,
+  captions and `--share`. Until now Claude did not know them unless the user named them.
 
 ## [0.15.0] - 2026-12-24
 
