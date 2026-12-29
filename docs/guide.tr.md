@@ -26,7 +26,8 @@ npm 12, GitHub'dan yalnızca `--allow-git=root` ile indirir (yoksa `EALLOWGIT` h
 geçerlidir; eski sürümler onu yok sayar. PowerShell betik çalıştırmanın kapalı olduğunu söylerse `npx` yerine `npx.cmd` yaz.
 
 Reponun bir kopyasında aynısı `node scripts\render.mjs --hello "Ada"` komutudur. Telefon için `--size vertical`, başka bir dosya adı
-için `--out ada.mp4` ekle. Eksik bir araç varsa `--doctor` onu kuran komutu yazar.
+için `--out ada.mp4` ekle. Eksik bir araç varsa `--doctor` onu kuran komutu yazar;
+`--doctor --deep` ayrıca Chrome'u ve ffmpeg'i başlatır, WebGL'i ve küçük bir videoyu dener.
 
 Kendi sahneni de aynı yolla, [hazır bir görünümden](#örnekleri-render-etme) oluşturabilirsin. Komut, sahneyi önizleyen ve render eden
 komutları yazar:

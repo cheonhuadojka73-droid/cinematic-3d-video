@@ -26,7 +26,8 @@ npm 12 downloads from GitHub only with `--allow-git=root` (without it: `EALLOWGI
 versions ignore it. If PowerShell says that running scripts is disabled, type `npx.cmd` instead of `npx`.
 
 In a copy of the repository the same is `node scripts/render.mjs --hello "Ada"`. Add `--size vertical` for a phone, or `--out ada.mp4`
-for another name. If a tool is missing, `--doctor` prints the command that installs it.
+for another name. If a tool is missing, `--doctor` prints the command that installs it;
+`--doctor --deep` also starts Chrome and ffmpeg and tests WebGL and a small video.
 
 You can also start a scene of your own this way, from a [ready-made look](#render-the-examples). It prints the commands that preview
 and render the scene:
