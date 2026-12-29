@@ -152,7 +152,7 @@ checks came to their limits.
 - `--start Ns is at or past the end of the scene`: the range starts after `window.__duration`. Pick an earlier `--start`,
   or pass `--end`/`--duration` to render past the scene's own length. `--end` must be after `--start`; with both
   `--end` and `--duration`, `--end` wins and a warning says so.
-- Ctrl+C (SIGINT) or SIGTERM stops Chrome and ffmpeg and deletes the temporary `<out>.work` folder; the exit code is
+- Ctrl+C (SIGINT) or SIGTERM stops Chrome and ffmpeg and deletes the temporary `<out>.work-…` folder; the exit code is
   130 for Ctrl+C and 143 for SIGTERM. `--out` is only written when a render finishes, so just run it again.
 
 ## Platform notes

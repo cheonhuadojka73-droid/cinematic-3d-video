@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { BT709, EXAMPLES, SIZE, canvasScene, colorTags, evalScript, evals, firstFrameRGBA, hasEncoder, here, meanVolume, noDrawtext, ok, probe, qaChecks, qaJson, render, root, run, runEval, smoke, tmp, writeScene } from './helpers.mjs';
+import { BT709, EXAMPLES, SIZE, canvasScene, colorTags, evalScript, evals, firstFrameRGBA, hasEncoder, here, meanVolume, noDrawtext, ok, probe, qaChecks, qaJson, render, root, run, runEval, smoke, tmp, workFolders, writeScene } from './helpers.mjs';
 
 test('video render: size, fps, frame count', () => {
   const f = path.join(tmp, 'plain.mp4');
@@ -16,7 +16,7 @@ test('video render: size, fps, frame count', () => {
   assert.equal(video.width, 320);
   assert.equal(video.height, 180);
   assert.equal(video.r_frame_rate, '30/1');
-  assert.ok(!fs.existsSync(f + '.work'), 'work folder cleaned up');
+  assert.deepEqual(workFolders(f), [], 'work folder cleaned up');
 });
 
 test('--compositing: cpu gives the same frames, auto switches to it when screenshots are slow', () => {

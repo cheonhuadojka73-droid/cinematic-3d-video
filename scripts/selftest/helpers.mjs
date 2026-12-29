@@ -67,6 +67,8 @@ const canvasScene = (name, duration, seekBody, extraHtml = '') => writeScene(nam
     gr.addColorStop(0, '#123'); gr.addColorStop(1, '#468'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
     g.fillStyle = '#fc6'; g.beginPath(); g.arc(W * (0.2 + 0.6 * ((t * 0.3) % 1)), H / 2, H * 0.15, 0, 7); g.fill(); };
   window.__duration = ${duration}; window.seek = (t) => { ${seekBody} }; window.seek(0); window.__ready = true;</script>`);
+/** Names of the temporary work folders left next to `out`. */
+const workFolders = (out) => fs.readdirSync(path.dirname(out)).filter((f) => f.startsWith(`${path.basename(out)}.work`));
 const qaJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const qaChecks = (report) => report.warnings.map((w) => w.check).sort();
 
@@ -81,4 +83,4 @@ const runEval = (args, opts = {}) => {
 // Each test file runs in its own process with its own temporary folder.
 after(() => { fs.rmSync(tmp, { recursive: true, force: true }); });
 
-export { BT709, EXAMPLES, SIZE, canvasScene, colorTags, evalScript, evals, firstFrameRGBA, hasEncoder, here, meanVolume, noDrawtext, ok, probe, qaChecks, qaJson, render, root, run, runEval, smoke, tmp, writeScene };
+export { BT709, EXAMPLES, SIZE, canvasScene, colorTags, evalScript, evals, firstFrameRGBA, hasEncoder, here, meanVolume, noDrawtext, ok, probe, qaChecks, qaJson, render, root, run, runEval, smoke, tmp, workFolders, writeScene };

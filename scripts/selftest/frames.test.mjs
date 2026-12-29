@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { BT709, colorTags, firstFrameRGBA, hasEncoder, meanVolume, ok, probe, qaJson, run, tmp } from './helpers.mjs';
+import { BT709, colorTags, firstFrameRGBA, hasEncoder, meanVolume, ok, probe, qaJson, run, tmp, workFolders } from './helpers.mjs';
 import { findFrames } from '../lib/frames.mjs';
 
 /** n numbered PNGs of a moving picture, as Blender writes them (from 1). */
@@ -32,7 +32,16 @@ test('--from-frames: numbered PNGs become a BT.709 video with sound, poster, GIF
   assert.deepEqual(report.checks, ['blank', 'blown-out', 'static', 'flicker']);
   assert.deepEqual(report.warnings, []);
   assert.match(out, /QA {2}SKIP {2}text, contrast/);
-  assert.ok(!fs.existsSync(f + '.work'), 'no work folder is left');
+  assert.deepEqual(workFolders(f), [], 'no work folder is left');
+});
+
+test('--from-frames never touches a folder the user has next to the video, not even <out>.work', () => {
+  const dir = makeFrames('keep-frames', 10), f = path.join(tmp, 'keep-frames.mp4'), mine = path.join(`${f}.work`, 'keep.txt');
+  fs.mkdirSync(`${f}.work`);
+  fs.writeFileSync(mine, 'mine');
+  ok(['--from-frames', dir, '--out', f, '--fps', '10']);
+  assert.equal(fs.readFileSync(mine, 'utf8'), 'mine');
+  assert.deepEqual(workFolders(f), ['keep-frames.mp4.work'], 'only the user\'s folder is left');
 });
 
 test('--from-frames: --start/--end pick frames, and sound cues stay at their scene time', () => {
