@@ -11,7 +11,7 @@ import { qaReport } from './qa-report.mjs';
 import { die, makeWorkDir, placedElsewhere, placeVideo } from './util.mjs';
 
 // Options that steer Chrome or the scene. The frames are finished pictures, so these would silently do nothing.
-const SCENE_ONLY = ['stills', 'sheet', 'check', 'serve', 'port', 'root', 'size', 'width', 'height', 'scale', 'blur', 'shutter', 'workers', 'gl',
+const SCENE_ONLY = ['draft', 'stills', 'sheet', 'check', 'serve', 'port', 'root', 'size', 'width', 'height', 'scale', 'blur', 'shutter', 'workers', 'gl',
   'compositing', 'query', 'timeout', 'png', 'no-cache', 'cache-dir', 'allow-errors'];
 
 /** Stops on options that make no sense with --from-frames. */

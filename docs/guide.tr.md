@@ -70,6 +70,7 @@ Bunları `node scripts\render.mjs my-video\index.html` komutunun sonuna ekle. Ta
 | `--check` | Render etmeden sahneyi denetler: WebGL, sayfa hataları, yüklenemeyen dosyalar, eksik yazı tipleri |
 | `--stills 0,2,4,6 --out stills` | Yalnızca bu saniyeleri PNG olarak verir |
 | `--sheet` | `--stills` ile: kareleri tek resimde de toplar |
+| `--draft` | Hareketi ve zamanlamayı görmek için hızlı, kaba bir video: yarı çözünürlük, en fazla 15 fps, hareket bulanıklığı yok. Son render komutuna eklemen yeter. `video.draft.mp4` dosyasını yazar, `video.mp4` dosyasına dokunmaz |
 
 ### Boyut ve kalite
 

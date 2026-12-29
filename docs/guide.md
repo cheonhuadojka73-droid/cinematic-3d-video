@@ -70,6 +70,7 @@ Add these to `node scripts/render.mjs my-video/index.html`. `--help` lists all o
 | `--check` | Checks the scene (WebGL, page errors, failed loads, missing fonts) without rendering |
 | `--stills 0,2,4,6 --out stills` | Renders only these seconds, as PNG |
 | `--sheet` | With `--stills`: also puts them in one image |
+| `--draft` | A quick, rough video to judge movement and timing: half the resolution, at most 15 fps, no motion blur. Add it to your final command. It writes `video.draft.mp4` and leaves `video.mp4` alone |
 
 ### Size and quality
 
