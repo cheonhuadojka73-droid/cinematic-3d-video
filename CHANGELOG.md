@@ -15,6 +15,7 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 - `npx ... --init my-video --example app-promo` (or `podcast-clip`) brings the example's pictures and captions. They were missing from
   what npx downloads, so the new scene stopped with an error.
 - The `npx` commands in the READMEs and guides work with npm 12, which refuses packages from GitHub unless `--allow-git=root` is given.
+- `package.json` has a version, so `npm pack` works in a copy of the repository. It stopped with "Invalid package".
 
 ### Changed
 - The starter scene is a film set instead of a torus knot with rings: a clapperboard claps, two light tubes come on and the
