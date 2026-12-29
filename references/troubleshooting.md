@@ -125,7 +125,9 @@ checks came to their limits.
 - Lower the cost per frame: `--scale 1`, shadow `mapSize` 1024, fewer particles, and `bloom: null` in
   `createStage()` if the shot does not need the glow (the starter has no setting for the bloom resolution).
 - `--crf 18 --preset veryfast` is the default; slower presets cost minutes for tiny gains. For small files raise `--crf` (23-28).
-- Time budget: `frames x seconds-per-frame`. Measure with `--stills` or a 2-second `--start/--end` range first.
+- Time budget: a render of 60 frames or more prints `Estimate: about 35 s for the frames` before it starts. It times a few frames
+  across the video, with every `--workers` Chrome running; sound, `--gif`, `--share` and the `--qa` checks at the end come on top. If it
+  is too long, stop with Ctrl+C and add `--draft` or change the options.
 
 ## Odd sizes and formats
 - `--width` and `--height` must be even (H.264 `yuv420p`).

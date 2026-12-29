@@ -56,7 +56,8 @@ node scripts/render.mjs my-video/index.html --stills 0,3,5.6,7.5 --out my-video/
 node scripts/render.mjs my-video/index.html --out my-video/video.mp4 --scale 2
 ```
 
-The log says which WebGL renderer was used, so you can see whether the GPU is doing the work.
+The log says which WebGL renderer was used, so you can see whether the GPU is doing the work. Before a longer
+render it also says about how long the frames will take.
 
 ## Options
 
