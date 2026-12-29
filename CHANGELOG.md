@@ -24,6 +24,8 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 - `package.json` has a version, so `npm pack` works in a copy of the repository. It stopped with "Invalid package".
 
 ### Changed
+- The `product-turntable` example is new: a perfume bottle of thick glass with amber perfume, gold and black lacquer turns on a
+  polished floor until its name faces the camera. It also fits tall frames.
 - The starter scene is a film set instead of a torus knot with rings: a clapperboard claps, two light tubes come on and the
   camera pulls back for the title. It also fits square and tall frames, with the title clear of the bottom 15%.
   `references/looks.md` gives its values for the new scene. Folders made earlier with `--init` do not change.

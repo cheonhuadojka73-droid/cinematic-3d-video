@@ -98,7 +98,7 @@ checks came to their limits.
   | example | length | AMD total | AMD frames | NVIDIA total | NVIDIA frames |
   |---|---|---|---|---|---|
   | `title-reveal` | 5 s, 150 frames | 19 s | 11 s | 9 s | 7-8 s |
-  | `product-turntable` | 5 s, 150 frames | 21 s | 12 s | 10-11 s | 8-9 s |
+  | `product-turntable` (AMD: the scene before 0.16) | 5 s, 150 frames | 21 s | 12 s | 19-20 s | 13 s |
   | `fly-through` | 5 s, 150 frames | 21 s | 13 s | 10-22 s | 8-18 s |
   | `audio-reactive` (no `--audio`) | 5 s, 150 frames | 22-24 s | 12 s | 10-19 s | 8-15 s |
   | `3d-title` | 6 s, 180 frames | 31 s | 19-20 s | 11-22 s | 9-18 s |
