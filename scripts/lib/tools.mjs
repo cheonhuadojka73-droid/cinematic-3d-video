@@ -87,7 +87,7 @@ function findBlender() {
   return null;
 }
 
-export function runDoctor() {
+export function runDoctor({ deep = false } = {}) {
   let failed = false, limited = false;
   // Optional parts only switch one feature off (named in the detail), so they warn instead of failing the check.
   const report = (label, ok, detail, { optional = false } = {}) => {
@@ -150,9 +150,10 @@ export function runDoctor() {
     report('Blender', true, `${blender.version ? `${blender.version} ` : ''}at ${blender.path}, not on PATH: call it by that path, or put it on PATH (${add})`);
   }
 
-  console.log(failed
+  // --deep says itself how it ended.
+  if (failed || !deep) console.log(failed
     ? '\nToolchain is incomplete. Install what is marked MISSING, open a new terminal (and restart Claude Code, so it sees the new tools), then run --doctor again.'
-    : `\nToolchain checks passed${limited ? ' (the optional features marked above are unavailable)' : ''}. Run the smoke-test render to verify WebGL and video encoding.`);
+    : `\nToolchain checks passed${limited ? ' (the optional features marked above are unavailable)' : ''}. Chrome and ffmpeg were found but not started; --doctor --deep starts them and tests WebGL and video encoding.`);
   return !failed;
 }
 

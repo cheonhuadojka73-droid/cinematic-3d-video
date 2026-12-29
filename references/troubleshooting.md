@@ -139,7 +139,7 @@ checks came to their limits.
 - `Unknown option --foo (did you mean --bar?)`: the renderer rejects flags it does not know instead of ignoring them.
   Use the suggested spelling, or check `node scripts/render.mjs --help`.
 - `CHROME_PATH does not exist: ...`: the variable points to a missing file and is used instead of auto-detection.
-  Fix the path or unset it; `node scripts/render.mjs --doctor` shows which browser it finds (or the same error).
+  Fix the path or unset it; `node scripts/render.mjs --doctor` shows which browser it finds (or the same error), and `--doctor --deep` whether it starts.
 - `Chrome did not start within 60 s`: the computer is very busy, or something (often antivirus software) holds Chrome
   back. Close other heavy programs and run it again; `C3V_CHROME_TIMEOUT_MS=120000` allows two minutes.
 - `Chrome started but did not answer within 60 s`: Chrome hung right after it started. The renderer replaces it once by itself

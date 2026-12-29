@@ -18,6 +18,23 @@ test('toolchain doctor passes and lists ffprobe, encoders and drawtext', () => {
   }
 });
 
+test('--doctor --deep starts Chrome and ffmpeg, and reports a browser that is there but does not start', () => {
+  const good = ok(['--doctor', '--deep']);
+  for (const label of ['Chrome starts', 'WebGL', 'Video encoding']) assert.match(good, new RegExp(`^OK  ${label} — `, 'm'), label);
+  assert.match(good, /this computer can render videos/);
+  // Node.js itself stands in for a broken Chrome: it exits at once because it does not know Chrome's options.
+  const env = { ...process.env, CHROME_PATH: process.execPath };
+  const quick = run(['--doctor'], { env });
+  assert.equal(quick.code, 0, quick.out);
+  assert.match(quick.out, /found but not started; --doctor --deep/);
+  const bad = run(['--doctor', '--deep'], { env });
+  assert.equal(bad.code, 1, bad.out);
+  assert.match(bad.out, /^FAILED {2}Chrome starts — Chrome exited early.*CHROME_PATH/m);
+  assert.match(bad.out, /^OK {2}Video encoding/m, 'the other check still runs');
+  assert.doesNotMatch(bad.out, /this computer can render videos/);
+  assert.match(run([smoke, '--deep']).out, /--deep goes with --doctor/);
+});
+
 test('a second file name and single-dash options are errors, and -h prints the help', () => {
   // "scene.html video.mp4" used to ignore the second name and write out.mp4.
   const two = run([smoke, 'video.mp4', '--check']);

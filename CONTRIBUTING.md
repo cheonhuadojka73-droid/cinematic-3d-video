@@ -40,6 +40,7 @@ line with the folder of your install.
 | `server.mjs` | Static server for the scene folder |
 | `preview.mjs`, `preview.html` | `--serve`: the player in the browser |
 | `tools.mjs` | Finds Chrome, ffmpeg and Blender; `--doctor` |
+| `doctor-deep.mjs` | `--doctor --deep`: starts Chrome and ffmpeg for a small test |
 | `chrome.mjs` | Starts and stops Chrome, DevTools client, page sessions, `--workers auto` |
 | `cache.mjs` | Disk cache for remote files |
 | `audio.mjs` | Loudness envelope, sound cues, premix |

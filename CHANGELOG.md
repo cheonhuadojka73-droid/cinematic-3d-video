@@ -10,6 +10,8 @@ All notable changes to this project are listed here. Versions follow [Semantic V
   lets a scene move the focus with the camera.
 - A `golden-hour` example: a sailing boat at sunset, with a sky and moving water drawn by shaders (no files to load), the sails
   mirrored in the water, and the new vignette and grain.
+- `--doctor --deep` also starts what `--doctor` only finds: Chrome answers and takes a screenshot, WebGL works, and ffmpeg writes a
+  small video. `--doctor` alone stays quick, and now says that it did not start them.
 
 ### Fixed
 - `npx ... --init my-video --example app-promo` (or `podcast-clip`) brings the example's pictures and captions. They were missing from

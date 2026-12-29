@@ -11,6 +11,7 @@
  *
  * Usage
  *   node render.mjs --doctor                              check the local toolchain
+ *   node render.mjs --doctor --deep                       also start Chrome and ffmpeg: DevTools, WebGL, a small encode
  *   node render.mjs --help                                this text
  *   node render.mjs --version                             print the version
  *   node render.mjs --list-sounds                         list the built-in sounds for --sfx and their default lengths
@@ -104,6 +105,7 @@ import { analyseAudio, mixCues, muxSound, readSoundCues } from './lib/audio.mjs'
 import { SOUND_LIST } from './lib/sounds.mjs';
 import { encoderArgs, faststartArgs, sharePlan, writeGif, writeShare } from './lib/encode.mjs';
 import { checkFrameOptions, findFrames, renderFrames } from './lib/frames.mjs';
+import { runDeepChecks } from './lib/doctor-deep.mjs';
 import { missingFonts, fontLines } from './lib/fonts.mjs';
 import { qaVideoFrames, qaStill, qaPicture } from './lib/qa-picture.mjs';
 import { TEXT_PROBE, coverEvery, qaText, HIDE_TEXT, SHOW_TEXT, qaContrast } from './lib/qa-text.mjs';
@@ -126,9 +128,10 @@ async function main() {
     return;
   }
   if (o.doctor) {
-    if (!runDoctor()) process.exitCode = 1;
+    if (!runDoctor({ deep: o.deep }) || (o.deep && !await runDeepChecks(findChrome()))) process.exitCode = 1;
     return;
   }
+  if (o.deep && !o.help) die('--deep goes with --doctor: --doctor --deep');
   if (o.init !== undefined && !o.help) {
     if (scene) die(`--init makes a new folder and takes no scene (got "${scene}"); put a folder name with spaces in quotes`);
     const made = initProject(o.init, o);
