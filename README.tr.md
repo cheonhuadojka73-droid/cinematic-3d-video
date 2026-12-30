@@ -46,14 +46,27 @@ Videolara müzik ve ses efekti de eklenebilir: [birini sesli izle](examples/audi
 
 ## Hızlı başlangıç
 
-**1. Araçları kur.** Sende olanları atla, sonra yeni bir terminal aç.
+**1. Araçları kur:** Node.js 22+, git, ffmpeg ve Chrome ya da Edge. Sonra yeni bir terminal aç.
 
-| Araç | Windows | macOS ([Homebrew](https://brew.sh)) | Linux (Debian, Ubuntu) |
-|---|---|---|---|
-| Node.js 22+ | `winget install OpenJS.NodeJS.LTS` | `brew install node` | [nodejs.org](https://nodejs.org/en/download) (apt'deki `nodejs` çok eski) |
-| git | `winget install Git.Git` | `brew install git` | `sudo apt update && sudo apt install git` |
-| ffmpeg | `winget install Gyan.FFmpeg` | `brew install ffmpeg` | `sudo apt install ffmpeg` |
-| Chrome ya da Edge | Edge zaten kurulu | `brew install --cask google-chrome` | [google.com/chrome](https://www.google.com/chrome/) |
+**Windows** (tarayıcı olarak zaten kurulu olan Edge yeter):
+
+```powershell
+winget install OpenJS.NodeJS.LTS Git.Git Gyan.FFmpeg
+```
+
+**macOS**, [Homebrew](https://brew.sh) ile (Chrome ya da Edge varsa son satırı atla):
+
+```bash
+brew install node git ffmpeg
+brew install --cask google-chrome
+```
+
+**Linux** (Debian, Ubuntu). Node.js 22 ya da yenisini [nodejs.org](https://nodejs.org/en/download) adresinden al, apt'deki çok eski.
+[Chrome](https://www.google.com/chrome/)'u da kur, sonra:
+
+```bash
+sudo apt update && sudo apt install git ffmpeg
+```
 
 Ekran kartı şart değil ama render'ı çok hızlandırır.
 
