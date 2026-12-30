@@ -143,9 +143,11 @@ npx --allow-git=root github:cumalibilgic/cinematic-3d-video --init my-video --ex
 
 ## Müzik görseli
 
-<a href="../examples/audio-reactive/preview.mp4"><img src="../examples/audio-reactive/preview.webp" width="480" alt="Müzikle hareket eden parlak halkalar ve çubuklar"></a>
+<a href="../examples/audio-reactive"><img src="../examples/audio-reactive/preview.webp" width="480" alt="Müzikle hareket eden parlak halkalar ve çubuklar"></a>
 
-[`audio-reactive`](../examples/audio-reactive), 5 sn. Müzikle birlikte atan bir sahne. Kendi parçanı `--audio muzik.mp3` ile ver. **[Sesli izle](../examples/audio-reactive/preview.mp4)**
+[`audio-reactive`](../examples/audio-reactive), 5 sn. Müzikle birlikte atan bir sahne. Kendi parçanı `--audio muzik.mp3` ile ver. Sesli hâli:
+
+https://github.com/user-attachments/assets/5769cc4d-3739-4275-9a2f-41fe842dbbde
 
 > `muzik.mp3` ile birlikte atan soyut bir döngü, Instagram için kare format.
 
