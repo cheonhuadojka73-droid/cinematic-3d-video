@@ -42,7 +42,7 @@ the scene, so you can ask for changes ("warmer light", "slower camera").
 **[See all of them in the gallery](docs/gallery.md)**, each with a prompt to try and a command to start from it: `title-reveal`, `fly-through`,
 `3d-title`, `kinetic-type`, `data-bars`, `app-promo`, `podcast-clip`, `audio-reactive` and `pulse`.
 
-Videos can have music and sound effects: [play one with sound](examples/audio-reactive/preview.mp4).
+Videos can have music and sound effects: [play one with sound](docs/gallery.md#music-visual).
 
 ## Quick start
 
