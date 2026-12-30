@@ -95,7 +95,7 @@ test('init --example: the example with the starter around it, and commands that 
     const dir = path.join(tmp, 'examples', name), html = fs.readFileSync(initProject(dir, { example: name }), 'utf8');
     assert.ok(fs.existsSync(path.join(dir, 'lib', 'stage.js')));
     assert.doesNotMatch(html, /templates\/starter|repository root|render\.mjs|To use it elsewhere/, name);
-    assert.ok(!fs.existsSync(path.join(dir, 'preview.webp')), name);
+    for (const f of ['preview.webp', 'preview.mp4']) assert.ok(!fs.existsSync(path.join(dir, f)), name);
     // Every file the page names is there, and apart from comments it is the example.
     for (const [, file] of html.matchAll(/["'](\.\/[^"']+\.(?:js|css|png|srt))["']/g)) assert.ok(fs.existsSync(path.join(dir, file)), `${name}: ${file}`);
     const code = (text) => text.replaceAll('../../templates/starter/', './').split(/\r?\n/).filter((l) => !l.startsWith('//')).join('\n');
@@ -381,7 +381,7 @@ test('npx gets every file --init copies: the examples and the templates, without
   // npm always leaves out .DS_Store, editor swap files and *.orig
   const files = ['examples', 'templates'].flatMap((d) => fs.readdirSync(path.join(dir, d), { recursive: true, withFileTypes: true })
     .filter((e) => e.isFile() && !/^\.|\.orig$/.test(e.name)).map((e) => path.relative(dir, path.join(e.parentPath, e.name)).split(path.sep).join('/')));
-  assert.deepEqual(packed.sort(), files.filter((f) => !/\/preview\.(webp|gif)$/.test(f)).sort());
+  assert.deepEqual(packed.sort(), files.filter((f) => !/\/preview\.(webp|gif|mp4)$/.test(f)).sort());
 });
 
 test('cache: round-trips entries and removes corrupt metadata and body', async () => {
